@@ -21,10 +21,12 @@ pub enum Captured {
 /// What to do with the server's cursor.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Cursor {
-    /// Hold it still while the client has the pointer.
-    Freeze,
-    /// Let it move again, from this position.
-    Release { x: i32, y: i32 },
+    /// Hide it at this position, since the client gets the pointer.
+    Hide { x: i32, y: i32 },
+    /// Put the hidden cursor back at this position. macOS moves it even if the event is consumed.
+    Hold { x: i32, y: i32 },
+    /// Show it again, at this position.
+    Show { x: i32, y: i32 },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,20 +52,22 @@ impl Step {
 pub struct Engine {
     router: InputRouter,
     switcher: Option<Switcher>,
+    /// Where the server's cursor waits while the client has the pointer.
+    parked: (i32, i32),
 }
 
 impl Engine {
     pub fn connect(self, switcher: Switcher) -> Engine {
-        Engine { router: self.router, switcher: Some(switcher) }
+        Engine { switcher: Some(switcher), ..self }
     }
 
     /// Forgets the client. Returns what to do with the cursor if the client had the pointer.
     pub fn disconnect(self) -> (Engine, Option<Cursor>) {
         let cursor = match self.switcher {
-            Some(switcher) => release(switcher.force_local().1),
+            Some(switcher) => show(switcher.force_local().1),
             None => None,
         };
-        (Engine { router: self.router, switcher: None }, cursor)
+        (Engine { switcher: None, ..self }, cursor)
     }
 
     pub fn handle(self, event: Captured) -> (Engine, Step) {
@@ -97,15 +101,21 @@ impl Engine {
             return (self, Step::pass());
         };
         let (switcher, motion) = switcher.on_motion(at, delta, self.router.has_held_button());
+        let parked = if let Motion::Enter { .. } = motion { at } else { self.parked };
+        let (cursor_x, cursor_y) = parked;
         let step = match motion {
             Motion::Stay => Step::pass(),
             Motion::Enter { x, y } => {
-                Step { message: Some(Message::Enter { x, y }), consume: true, cursor: Some(Cursor::Freeze) }
+                let cursor = Some(Cursor::Hide { x: cursor_x, y: cursor_y });
+                Step { message: Some(Message::Enter { x, y }), consume: true, cursor }
             }
-            Motion::Move { x, y } => Step::forward(Message::MouseMove { x, y }),
-            Motion::Return { .. } => Step { message: Some(Message::Leave), consume: true, cursor: release(motion) },
+            Motion::Move { x, y } => {
+                let cursor = Some(Cursor::Hold { x: cursor_x, y: cursor_y });
+                Step { message: Some(Message::MouseMove { x, y }), consume: true, cursor }
+            }
+            Motion::Return { .. } => Step { message: Some(Message::Leave), consume: true, cursor: show(motion) },
         };
-        (Engine { router: self.router, switcher: Some(switcher) }, step)
+        (Engine { switcher: Some(switcher), parked, ..self }, step)
     }
 
     fn on_press(self, input: Input, is_pressed: bool, message: Message) -> (Engine, Step) {
@@ -118,7 +128,7 @@ impl Engine {
             // The client that got the press is gone, and it released everything by itself.
             Target::Remote => Step { message: None, consume: true, cursor: None },
         };
-        (Engine { router, switcher: self.switcher }, step)
+        (Engine { router, ..self }, step)
     }
 
     /// Control + Option + Command + Escape, while the client has the pointer.
@@ -140,14 +150,14 @@ impl Engine {
             return (self, Step::pass());
         };
         let (switcher, motion) = switcher.force_local();
-        let step = Step { message: Some(Message::Leave), consume: true, cursor: release(motion) };
-        (Engine { router: self.router, switcher: Some(switcher) }, step)
+        let step = Step { message: Some(Message::Leave), consume: true, cursor: show(motion) };
+        (Engine { switcher: Some(switcher), ..self }, step)
     }
 }
 
-fn release(motion: Motion) -> Option<Cursor> {
+fn show(motion: Motion) -> Option<Cursor> {
     match motion {
-        Motion::Return { x, y } => Some(Cursor::Release { x, y }),
+        Motion::Return { x, y } => Some(Cursor::Show { x, y }),
         _ => None,
     }
 }

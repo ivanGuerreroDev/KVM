@@ -28,9 +28,9 @@ Estado: **Probado** significa que hay tests automáticos. **Escrito** significa 
 | SW-3 | Cruzar de vuelta el mismo borde devuelve el foco al servidor. | Probado |
 | SW-4 | Mientras hay un botón presionado, el foco no cambia. | Probado |
 | SW-5 | `Control + Option + Command + Escape` devuelve el foco siempre. | Probado |
-| SW-6 | Mientras el cliente tiene el foco, el cursor del servidor queda quieto. | Escrito |
+| SW-6 | Mientras el cliente tiene el foco, el cursor del servidor vuelve en cada movimiento al punto por donde salió. | Probado en la lógica, escrito en macOS |
+| SW-7 | El cursor del servidor se oculta mientras el cliente tiene el foco. | Comprobado entre dos Mac |
 | SW-8 | Si cambian las pantallas de una Mac, el borde compartido se ajusta. | Probado en la sesión, escrito en macOS |
-| SW-7 | El cursor del servidor se oculta mientras el cliente tiene el foco. | Pendiente |
 
 ### Teclado y mouse
 

@@ -19,7 +19,7 @@ Los identificadores son los de la [especificación](SPEC.md).
 - [ ] Descubrimiento por Bonjour (NET-7)
 - [ ] Protocolo 2: `Ping` con respuesta, para cortar una conexión con retraso excesivo
 - [ ] Opción para no compartir el portapapeles
-- [ ] Ocultar el cursor del servidor (SW-7)
+- [x] Ocultar el cursor del servidor (SW-7)
 - [ ] Varias pantallas no alineadas, y todas las del cliente
 - [ ] Teclas multimedia (IN-7)
 

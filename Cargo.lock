@@ -511,7 +511,7 @@ dependencies = [
 
 [[package]]
 name = "kvm"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "core-foundation",
  "core-graphics",
@@ -528,7 +528,7 @@ dependencies = [
 
 [[package]]
 name = "kvm_core"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "libc"

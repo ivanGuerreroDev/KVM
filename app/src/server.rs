@@ -50,7 +50,7 @@ impl Shared {
         let (engine, step) = std::mem::take(&mut state.engine).handle(event);
         state.engine = engine;
         if let Some(cursor) = step.cursor {
-            move_focus(cursor);
+            move_cursor(cursor);
         }
         let is_lost = match (step.message, &state.link) {
             (Some(message), Some(link)) => !link.try_send(message),
@@ -68,13 +68,17 @@ fn disconnect(state: &mut State) {
     let (engine, cursor) = std::mem::take(&mut state.engine).disconnect();
     *state = State { engine, link: None };
     if let Some(cursor) = cursor {
-        move_focus(cursor);
+        move_cursor(cursor);
     }
 }
 
-fn move_focus(cursor: Cursor) {
+fn move_cursor(cursor: Cursor) {
     display::apply(cursor);
-    events::emit(Event::Focus { is_remote: cursor == Cursor::Freeze });
+    match cursor {
+        Cursor::Hide { .. } => events::emit(Event::Focus { is_remote: true }),
+        Cursor::Show { .. } => events::emit(Event::Focus { is_remote: false }),
+        Cursor::Hold { .. } => {}
+    }
 }
 
 /// Serves one client at a time, until the process is stopped.
@@ -83,6 +87,7 @@ pub fn run(listen: SocketAddr, side: Side, secret: Secret, is_child: bool) -> Re
         ErrorKind::AddrInUse => Problem::PortInUse.into(),
         _ => Error::from(format!("can't listen on {listen}: {error}")),
     })?;
+    display::allow_hiding_cursor();
     let shared = Shared::default();
     let for_stop = shared.clone();
     stop::when_asked(is_child, move || for_stop.disconnect())?;

@@ -2,6 +2,10 @@
 
 use crate::error::Result;
 use crate::events::{self, Event};
+use core_foundation::base::{CFTypeRef, TCFType};
+use core_foundation::boolean::CFBoolean;
+use core_foundation::string::{CFString, CFStringRef};
+use core_graphics::base::CGError;
 use core_graphics::display::CGDisplay;
 use core_graphics::geometry::CGPoint;
 use kvm_core::engine::Cursor;
@@ -35,17 +39,51 @@ pub fn main_screen() -> Size {
     Size { width: bounds.size.width as u32, height: bounds.size.height as u32 }
 }
 
-pub fn apply(cursor: Cursor) {
-    let result = match cursor {
-        // The mouse still reports how far it moves.
-        Cursor::Freeze => CGDisplay::associate_mouse_and_mouse_cursor_position(false),
-        // Associating after the warp avoids the pause that macOS adds after one.
-        Cursor::Release { x, y } => CGDisplay::warp_mouse_cursor_position(CGPoint::new(f64::from(x), f64::from(y)))
-            .and(CGDisplay::associate_mouse_and_mouse_cursor_position(true)),
+/// macOS ignores a background process that hides the cursor, unless its connection has this property.
+/// It is private, but every software KVM for macOS relies on it. Without it, the cursor just stays visible.
+pub fn allow_hiding_cursor() {
+    let name = CFString::from_static_string("SetsCursorInBackground");
+    let value = CFBoolean::true_value();
+    // SAFETY: the signatures are those that WindowServer's clients use, and both objects outlive the call.
+    let code = unsafe {
+        let connection = CGSMainConnectionID();
+        CGSSetConnectionProperty(connection, connection, name.as_concrete_TypeRef(), value.as_CFTypeRef())
     };
+    report(if code == 0 { Ok(()) } else { Err(code) });
+}
+
+/// Hiding is counted by macOS, so each `Hide` needs one `Show`. If the process dies, macOS shows the cursor.
+pub fn apply(cursor: Cursor) {
+    match cursor {
+        Cursor::Hide { x, y } => {
+            report(CGDisplay::main().hide_cursor());
+            report(place(x, y));
+        }
+        Cursor::Hold { x, y } => report(place(x, y)),
+        Cursor::Show { x, y } => {
+            report(place(x, y));
+            report(CGDisplay::main().show_cursor());
+        }
+    }
+}
+
+/// Disconnecting the mouse from the cursor would be simpler, but it has no effect in a background process.
+fn place(x: i32, y: i32) -> std::result::Result<(), CGError> {
+    CGDisplay::warp_mouse_cursor_position(CGPoint::new(f64::from(x), f64::from(y)))?;
+    // Avoids the pause that macOS adds after moving the cursor.
+    CGDisplay::associate_mouse_and_mouse_cursor_position(true)
+}
+
+fn report(result: std::result::Result<(), CGError>) {
     if let Err(code) = result {
         events::emit(Event::problem(&format!("can't control the cursor (error {code})").into()));
     }
+}
+
+#[link(name = "CoreGraphics", kind = "framework")]
+unsafe extern "C" {
+    fn CGSMainConnectionID() -> i32;
+    fn CGSSetConnectionProperty(owner: i32, target: i32, name: CFStringRef, value: CFTypeRef) -> CGError;
 }
 
 #[cfg(test)]

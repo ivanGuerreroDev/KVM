@@ -45,6 +45,8 @@ Los tipos de `core/` son inmutables: cada operación consume el estado y devuelv
 4. Un hilo cifra y envía la cola.
 5. El cliente descifra, valida y crea el evento con `macos/inject`.
 
+Aunque el evento se oculte de las apps, macOS mueve igual el cursor del servidor. Por eso `macos/display` lo oculta al salir y lo devuelve al mismo punto en cada movimiento. Ocultarlo desde un proceso en segundo plano requiere una propiedad privada de macOS, `SetsCursorInBackground`.
+
 El paso 2 tiene que ser rápido, porque macOS desactiva una captura lenta. Si eso ocurre, `macos/capture` la reactiva en 250 ms como máximo.
 
 ## La app y el motor

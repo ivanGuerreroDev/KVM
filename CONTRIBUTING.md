@@ -39,7 +39,7 @@ El código y sus comentarios están en inglés, y la documentación en español.
 Lo que los tests no pueden cubrir. Ten a mano `Control + Option + Command + Escape`.
 
 1. Instala, empareja y conecta con la app, siguiendo el README como si fuera la primera vez.
-2. Cruza el borde y vuelve, a varias alturas.
+2. Cruza el borde y vuelve, a varias alturas. En el servidor, el puntero debe desaparecer al cruzar y reaparecer en el borde al volver.
 3. Escribe con mayúsculas, acentos y flechas. Prueba `⌘C`, `⌘V` y `⌘Tab`.
 4. Haz clic, doble clic, clic derecho, scroll y arrastra una ventana.
 5. Mantén `Shift` presionada, cruza el borde y suéltala. No debe quedar pegada en ninguna Mac.

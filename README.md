@@ -18,7 +18,7 @@ Usa un solo teclado, un solo mouse y un solo portapapeles en dos Mac, por la red
 
 Necesitas macOS 14 o posterior en ambas Mac, con Apple Silicon o Intel.
 
-1. Consigue `KVM-0.2.0.dmg` de [Releases](https://github.com/ivanGuerreroDev/KVM/releases), o [créalo tú](CONTRIBUTING.md#crear-el-instalador).
+1. Consigue `KVM-0.2.1.dmg` de [Releases](https://github.com/ivanGuerreroDev/KVM/releases), o [créalo tú](CONTRIBUTING.md#crear-el-instalador).
 2. Ábrelo y arrastra **KVM** a **Aplicaciones**.
 3. La primera vez, macOS avisa que no puede comprobar la app, porque todavía no está certificada por Apple. Pulsa **Listo**, abre **Ajustes del Sistema > Privacidad y seguridad** y pulsa **Abrir igualmente**.
 
