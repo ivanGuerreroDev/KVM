@@ -1,0 +1,69 @@
+# Arquitectura
+
+## Idea central
+
+La lógica no conoce macOS, y macOS no toma decisiones. `core/` recibe eventos como datos y devuelve qué hacer. `app/` captura, envía y ejecuta.
+
+```
+ SERVIDOR                                               CLIENTE
+
+ teclado y mouse
+       │ CGEventTap
+       ▼
+ macos/capture ──► core/engine ──► session ═══ Noise ═══► session ──► macos/inject
+                       │             ▲        sobre TCP       ▲            │ CGEventPost
+                       ▼             │                        │            ▼
+                 macos/display   macos/pasteboard     macos/pasteboard    apps
+                 (cursor)
+```
+
+## Módulos
+
+| Módulo | Responsabilidad |
+|---|---|
+| `core/protocol` | Los mensajes y su codificación |
+| `core/switcher` | Decide qué Mac tiene el puntero |
+| `core/inputs` | Recuerda qué está presionado y dónde |
+| `core/engine` | Une los anteriores: de un evento a un mensaje, si se oculta y qué hace el cursor |
+| `core/clipboard` | Parte un texto en fragmentos y lo reconstruye |
+| `app/transport` | La negociación Noise y los mensajes cifrados |
+| `app/session` | El saludo, la señal de vida y el portapapeles, igual en ambos lados |
+| `app/server`, `app/client` | Los dos roles |
+| `app/secret`, `app/cli` | El secreto y la línea de comandos |
+| `app/macos` | Todas las llamadas a macOS |
+
+Los tipos de `core/` son inmutables: cada operación consume el estado y devuelve el siguiente.
+
+## Recorrido de un evento
+
+1. macOS llama a `macos/capture` antes de entregar el evento a cualquier app.
+2. `core/engine` decide con el estado actual. Esto ocurre con un candado que nunca se retiene mientras se espera a la red.
+3. Si el foco está en el cliente, el mensaje entra en una cola y el evento se oculta del servidor.
+4. Un hilo cifra y envía la cola.
+5. El cliente descifra, valida y crea el evento con `macos/inject`.
+
+El paso 2 tiene que ser rápido, porque macOS desactiva una captura lenta. Si eso ocurre, `macos/capture` la reactiva en 250 ms como máximo.
+
+## Hilos
+
+| Hilo | Lado | Trabajo |
+|---|---|---|
+| Principal | Servidor | Captura la entrada |
+| Conexiones | Servidor | Acepta un cliente y lee sus mensajes |
+| Principal | Cliente | Lee los mensajes y crea los eventos |
+| Escritura | Ambos | Cifra y envía la cola, y manda un `Ping` si no hay nada que enviar |
+| Vigilancia | Ambos | Mira cada 300 ms si hay algo nuevo en el portapapeles o si cambiaron las pantallas |
+
+## Cuando algo falla
+
+La regla es que **el usuario nunca pierde el control del servidor**.
+
+| Falla | Resultado |
+|---|---|
+| La red se corta | El servidor deja de recibir `Ping`, y a los 5 segundos libera el cursor. El cliente suelta las teclas. |
+| La red se atasca | La cola se llena a los 1024 mensajes y la conexión se abandona en ese momento |
+| Llega un mensaje inválido | La conexión termina |
+| Se conecta o se quita una pantalla | La conexión se reinicia con el tamaño nuevo |
+| El cliente se cierra con `Control + C` o `kill` | Suelta las teclas antes de salir |
+| El proceso del servidor muere | macOS retira la captura junto con el proceso |
+| Cualquier otra | `Control + Option + Command + Escape` |

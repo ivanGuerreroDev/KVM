@@ -1,0 +1,20 @@
+[package]
+name = "kvm"
+description = "Share one keyboard, mouse and clipboard between Macs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kvm_core = { path = "../core" }
+core-foundation = "0.10"
+core-graphics = { version = "0.25", features = ["highsierra"] }
+getrandom = "0.4"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSPasteboard"] }
+objc2-foundation = { version = "0.3", features = ["NSArray", "NSString"] }
+snow = "0.10"
+zeroize = "1"
+rpassword = "8.0.0"
+signal-hook = "0.4.6"

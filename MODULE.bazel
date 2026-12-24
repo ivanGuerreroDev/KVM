@@ -1,0 +1,9 @@
+"""Lets Rattle check `core/`. Only scripts/check-rattle.sh uses this; Cargo builds the app."""
+
+module(name = "kvm")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "third_party/rattle/rattle",
+)
