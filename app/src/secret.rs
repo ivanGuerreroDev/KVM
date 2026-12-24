@@ -31,7 +31,7 @@ pub fn parse(text: &str) -> Result<Secret> {
         return Err(format!("the secret must have {} hexadecimal digits", 2 * SECRET_LENGTH).into());
     }
     let mut secret = Zeroizing::new([0; SECRET_LENGTH]);
-    for (byte, pair) in secret.iter_mut().zip(text.chunks_exact(2)) {
+    for (byte, pair) in secret.iter_mut().zip(text.as_chunks::<2>().0) {
         *byte = (digit(pair[0])? << 4) | digit(pair[1])?;
     }
     Ok(secret)
