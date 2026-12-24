@@ -4,16 +4,21 @@ compile_error!("The app only supports macOS for now. The `kvm_core` crate builds
 mod cli;
 mod client;
 mod error;
+mod events;
 mod macos;
 mod secret;
 mod server;
 mod session;
+mod stop;
 mod transport;
 
 use cli::Command;
-use error::Result;
+use error::{Problem, Result};
+use events::{Event, Style};
 use macos::permissions;
+use secret::Secret;
 use std::io::IsTerminal;
+use std::path::Path;
 use std::process::ExitCode;
 use zeroize::Zeroizing;
 
@@ -43,17 +48,22 @@ fn run(command: Command) -> Result<()> {
             secret::save(&path, &secret::parse(&read_secret()?)?)?;
             println!("Paired. Saved to {}.", path.display());
         }
-        Command::Serve { listen, side } => {
-            let secret = secret::load(&path)?;
-            require_permissions(permissions::can_listen() && permissions::can_post())?;
-            server::run(listen, side, secret)?;
+        Command::Invite => println!("{}", *secret::to_hex(&secret::load_or_create(&path)?)),
+        Command::Unpair => secret::delete(&path)?,
+        Command::Serve { listen, side, is_child } => {
+            let is_allowed = permissions::can_listen() && permissions::can_post();
+            report(is_child, || server::run(listen, side, prepare(&path, is_allowed, is_child)?, is_child))?;
         }
-        Command::Connect { server } => {
-            let secret = secret::load(&path)?;
-            require_permissions(permissions::can_post())?;
-            client::run(&server, &secret)?;
+        Command::Connect { server, is_child } => {
+            let is_allowed = permissions::can_post();
+            report(is_child, || client::run(&server, &prepare(&path, is_allowed, is_child)?, is_child))?;
         }
-        Command::Doctor => {
+        Command::Doctor { is_child: true } => {
+            println!("listen\t{}", permissions::can_listen());
+            println!("post\t{}", permissions::can_post());
+            println!("paired\t{}", secret::load(&path).is_ok());
+        }
+        Command::Doctor { is_child: false } => {
             let describe = |is_fine| if is_fine { "ok" } else { "missing" };
             println!("Input Monitoring (server only): {}", describe(permissions::can_listen()));
             println!("Accessibility: {}", describe(permissions::can_post()));
@@ -66,6 +76,29 @@ fn run(command: Command) -> Result<()> {
     Ok(())
 }
 
+/// Reports events while `work` runs. The graphical app gets the final error as an event too.
+fn report(is_child: bool, work: impl FnOnce() -> Result<()>) -> Result<()> {
+    events::start(if is_child { Style::Lines } else { Style::Text });
+    let result = work();
+    if let (true, Err(error)) = (is_child, &result) {
+        // The events' thread may not get to print before we exit, so this doesn't go through it.
+        println!("{}", events::format(&Event::problem(error), Style::Lines).unwrap_or_default());
+    }
+    result
+}
+
+fn prepare(path: &Path, is_allowed: bool, is_child: bool) -> Result<Secret> {
+    let secret = secret::load(path)?;
+    if is_allowed {
+        return Ok(secret);
+    }
+    // The graphical app asks by itself, at a better time.
+    if !is_child {
+        permissions::request();
+    }
+    Err(Problem::Permission.into())
+}
+
 /// Doesn't show what is pasted in a terminal, where it would stay in the scrollback.
 fn read_secret() -> Result<Zeroizing<String>> {
     if std::io::stdin().is_terminal() {
@@ -75,14 +108,4 @@ fn read_secret() -> Result<Zeroizing<String>> {
     let mut line = Zeroizing::new(String::new());
     std::io::stdin().read_line(&mut line)?;
     Ok(line)
-}
-
-fn require_permissions(is_allowed: bool) -> Result<()> {
-    if is_allowed {
-        return Ok(());
-    }
-    permissions::request();
-    Err("allow your terminal in System Settings > Privacy & Security, under Accessibility and \
-         Input Monitoring, and run this again"
-        .into())
 }

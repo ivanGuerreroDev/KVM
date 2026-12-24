@@ -13,7 +13,9 @@ Los identificadores son los de la [especificación](SPEC.md).
 
 ## 0.2: uso diario
 
-- [ ] App de barra de menú, firmada y notarizada, con inicio automático
+- [x] App de barra de menú, con inicio automático
+- [x] Instalador para Apple Silicon e Intel
+- [ ] Certificado de Apple y notarización (UI-9)
 - [ ] Descubrimiento por Bonjour (NET-7)
 - [ ] Protocolo 2: `Ping` con respuesta, para cortar una conexión con retraso excesivo
 - [ ] Opción para no compartir el portapapeles
@@ -28,6 +30,7 @@ Los identificadores son los de la [especificación](SPEC.md).
 
 ## Más adelante
 
+- [ ] **Migrar `app/` a Rattle** cuando genere programas para macOS
 - [ ] Contratos de Rattle sobre `core/`
 - [ ] Más de un cliente
 - [ ] Windows y Linux

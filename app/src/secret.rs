@@ -57,6 +57,22 @@ pub fn save(path: &Path, secret: &Secret) -> Result<()> {
     Ok(())
 }
 
+/// Forgets the secret, if there is one.
+pub fn delete(path: &Path) -> Result<()> {
+    match fs::remove_file(path) {
+        Err(error) if error.kind() != ErrorKind::NotFound => Err(error.into()),
+        _ => Ok(()),
+    }
+}
+
+/// Returns the secret of this Mac, and creates it if there is none.
+pub fn load_or_create(path: &Path) -> Result<Secret> {
+    if !path.exists() {
+        save(path, &generate()?)?;
+    }
+    load(path)
+}
+
 pub fn load(path: &Path) -> Result<Secret> {
     let metadata = fs::metadata(path)
         .map_err(|error| format!("can't read {} ({error}); run `kvm init` or `kvm pair`", path.display()))?;
@@ -99,5 +115,16 @@ mod tests {
     #[test]
     fn generated_secrets_differ() {
         assert_ne!(*generate().unwrap(), *generate().unwrap());
+    }
+
+    #[test]
+    fn the_secret_is_created_once_and_can_be_forgotten() {
+        let path = temporary("create");
+        let first = load_or_create(&path).unwrap();
+        assert_eq!(*load_or_create(&path).unwrap(), *first);
+        delete(&path).unwrap();
+        delete(&path).unwrap();
+        assert_ne!(*load_or_create(&path).unwrap(), *first);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 }

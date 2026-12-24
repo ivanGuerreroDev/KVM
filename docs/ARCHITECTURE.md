@@ -31,6 +31,9 @@ La lógica no conoce macOS, y macOS no toma decisiones. `core/` recibe eventos c
 | `app/server`, `app/client` | Los dos roles |
 | `app/secret`, `app/cli` | El secreto y la línea de comandos |
 | `app/macos` | Todas las llamadas a macOS |
+| `app/events`, `app/stop` | Informar el estado, y terminar sin dejar teclas presionadas |
+| `ui/KVMKit` | El estado y las pantallas de la app |
+| `ui/KVMApp` | La ventana y la barra de menú |
 
 Los tipos de `core/` son inmutables: cada operación consume el estado y devuelve el siguiente.
 
@@ -43,6 +46,23 @@ Los tipos de `core/` son inmutables: cada operación consume el estado y devuelv
 5. El cliente descifra, valida y crea el evento con `macos/inject`.
 
 El paso 2 tiene que ser rápido, porque macOS desactiva una captura lenta. Si eso ocurre, `macos/capture` la reactiva en 250 ms como máximo.
+
+## La app y el motor
+
+La app gráfica está en Swift y no captura nada. Ejecuta `kvm serve --ui` o `kvm connect --ui` como proceso hijo, que es el **motor**. Están separados para que un fallo de la interfaz no afecte al teclado, y para que la terminal y la app usen exactamente el mismo código.
+
+- **De la app al motor**: la entrada estándar. Cuando se cierra, el motor libera todo y termina. Como macOS la cierra si la app muere, el motor nunca queda huérfano.
+- **Del motor a la app**: la salida estándar, con una línea por evento y sus campos separados por tabuladores. La escribe un hilo aparte, así que una interfaz lenta no frena la captura.
+
+| Línea | Significado |
+|---|---|
+| `listening`, dirección | El servidor espera al cliente |
+| `connected`, la otra Mac | Hay una sesión |
+| `disconnected` | Terminó la sesión, o falló un intento |
+| `focus`, `remote` o `local` | Qué Mac tiene el puntero |
+| `problem`, código, texto | `wrong-secret`, `unreachable`, `port-in-use`, `permission`, `version` u `other` |
+
+El secreto viaja por la entrada estándar y nunca como argumento, ya que otros procesos pueden leer los argumentos.
 
 ## Hilos
 

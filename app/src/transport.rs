@@ -1,9 +1,10 @@
 //! Encrypted and mutually authenticated messages over TCP, with Noise. See `docs/PROTOCOL.md`.
 
-use crate::error::Result;
+use crate::error::{Problem, Result};
 use crate::secret::Secret;
 use kvm_core::protocol::{MAX_CHUNK, Message};
 use snow::{Builder, HandshakeState, StatelessTransportState};
+use std::fmt;
 use std::io::{ErrorKind, Read, Write};
 use std::net::TcpStream;
 use std::sync::Arc;
@@ -29,6 +30,17 @@ pub enum Role {
     Client,
 }
 
+#[derive(Debug)]
+struct Closed;
+
+impl fmt::Display for Closed {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str("the peer closed the connection")
+    }
+}
+
+impl std::error::Error for Closed {}
+
 pub struct Sender {
     stream: TcpStream,
     state: Arc<StatelessTransportState>,
@@ -43,8 +55,16 @@ pub struct Receiver {
     timeout: Duration,
 }
 
+/// A connection whose peer has the same secret.
+pub struct Channel {
+    pub sender: Sender,
+    pub receiver: Receiver,
+    /// To close the connection from any thread.
+    pub stream: TcpStream,
+}
+
 /// Runs the handshake, which fails unless the peer has the same secret.
-pub fn establish(stream: TcpStream, secret: &Secret, role: Role) -> Result<(Sender, Receiver)> {
+pub fn establish(stream: TcpStream, secret: &Secret, role: Role) -> Result<Channel> {
     stream.set_nodelay(true)?;
     stream.set_write_timeout(Some(IDLE_TIMEOUT))?;
     let deadline = Instant::now() + HANDSHAKE_TIMEOUT;
@@ -53,7 +73,11 @@ pub fn establish(stream: TcpStream, secret: &Secret, role: Role) -> Result<(Send
         Role::Client => {
             let mut state = builder.build_initiator()?;
             write_handshake(&stream, &mut state)?;
-            read_handshake(&stream, &mut state, deadline)?;
+            // A server hangs up at once if it can't read our message, which means that the secrets differ.
+            read_handshake(&stream, &mut state, deadline).map_err(|error| match error.downcast_ref::<Closed>() {
+                Some(Closed) => Problem::WrongSecret.into(),
+                None => error,
+            })?;
             state
         }
         Role::Server => {
@@ -65,7 +89,8 @@ pub fn establish(stream: TcpStream, secret: &Secret, role: Role) -> Result<(Send
     };
     let state = Arc::new(state.into_stateless_transport_mode()?);
     let sender = Sender { stream: stream.try_clone()?, state: Arc::clone(&state), nonce: 0 };
-    Ok((sender, Receiver { stream, state, nonce: 0, timeout: IDLE_TIMEOUT }))
+    let receiver = Receiver { stream: stream.try_clone()?, state, nonce: 0, timeout: IDLE_TIMEOUT };
+    Ok(Channel { sender, receiver, stream })
 }
 
 fn write_handshake(mut stream: &TcpStream, state: &mut HandshakeState) -> Result<()> {
@@ -77,10 +102,9 @@ fn write_handshake(mut stream: &TcpStream, state: &mut HandshakeState) -> Result
 
 fn read_handshake(stream: &TcpStream, state: &mut HandshakeState, deadline: Instant) -> Result<()> {
     let mut message = [0; HANDSHAKE_LENGTH];
-    read_exact_by(stream, &mut message, deadline)
-        .map_err(|error| format!("the handshake failed ({error}); do both Macs have the same secret?"))?;
+    read_exact_by(stream, &mut message, deadline)?;
     let mut payload = [0; HANDSHAKE_LENGTH];
-    state.read_message(&message, &mut payload).map_err(|_| "the peer doesn't have the same secret")?;
+    state.read_message(&message, &mut payload).map_err(|_| Problem::WrongSecret)?;
     Ok(())
 }
 
@@ -95,7 +119,8 @@ fn read_exact_by(mut stream: &TcpStream, buffer: &mut [u8], deadline: Instant) -
         }
         stream.set_read_timeout(Some(left))?;
         match stream.read(&mut buffer[filled..]) {
-            Ok(0) => return Err("the peer closed the connection".into()),
+            Ok(0) => return Err(Closed.into()),
+            Err(error) if error.kind() == ErrorKind::ConnectionReset => return Err(Closed.into()),
             Ok(count) => filled += count,
             Err(error) if error.kind() == ErrorKind::Interrupted => {}
             Err(error) if matches!(error.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {
@@ -148,6 +173,10 @@ mod tests {
 
     type Ends = (Result<(Sender, Receiver)>, Result<(Sender, Receiver)>);
 
+    fn ends(channel: Channel) -> (Sender, Receiver) {
+        (channel.sender, channel.receiver)
+    }
+
     fn connect(server: [u8; 32], client: [u8; 32]) -> Ends {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let address = listener.local_addr().unwrap();
@@ -156,7 +185,7 @@ mod tests {
             establish(stream, &Zeroizing::new(server), Role::Server)
         });
         let client = establish(TcpStream::connect(address).unwrap(), &Zeroizing::new(client), Role::Client);
-        (server.join().unwrap(), client)
+        (server.join().unwrap().map(ends), client.map(ends))
     }
 
     #[test]
@@ -176,7 +205,9 @@ mod tests {
     #[test]
     fn a_different_secret_is_refused_by_both_sides() {
         let (server, client) = connect([7; 32], [8; 32]);
-        assert!(server.is_err() && client.is_err());
+        for error in [server.err().unwrap(), client.err().unwrap()] {
+            assert_eq!(error.downcast_ref(), Some(&Problem::WrongSecret));
+        }
     }
 
     #[test]

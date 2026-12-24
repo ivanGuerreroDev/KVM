@@ -6,7 +6,19 @@
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+./scripts/test-ui.sh
 ```
+
+`./scripts/test-ui.sh --snapshots CARPETA` dibuja cada pantalla en claro y oscuro, para revisar el diseño.
+
+## Crear el instalador
+
+```sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+./scripts/build-dmg.sh
+```
+
+El resultado queda en `dist/`. Con un certificado «Developer ID Application», las variables que explica el script lo firman y lo notarizan.
 
 Los tests no necesitan permisos de macOS, y no tocan tu teclado, tu mouse ni tu portapapeles.
 
@@ -26,7 +38,7 @@ El código y sus comentarios están en inglés, y la documentación en español.
 
 Lo que los tests no pueden cubrir. Ten a mano `Control + Option + Command + Escape`.
 
-1. Empareja y conecta. `kvm doctor` no debe mostrar nada pendiente.
+1. Instala, empareja y conecta con la app, siguiendo el README como si fuera la primera vez.
 2. Cruza el borde y vuelve, a varias alturas.
 3. Escribe con mayúsculas, acentos y flechas. Prueba `⌘C`, `⌘V` y `⌘Tab`.
 4. Haz clic, doble clic, clic derecho, scroll y arrastra una ventana.

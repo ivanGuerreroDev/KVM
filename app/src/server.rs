@@ -1,14 +1,17 @@
 //! The Mac that has the physical keyboard and mouse.
 
-use crate::error::Result;
+use crate::error::{Error, Problem, Result};
+use crate::events::{self, Event};
 use crate::macos::pasteboard::Pasteboard;
 use crate::macos::{capture, display};
 use crate::secret::Secret;
 use crate::session::{self, Link, Local};
-use crate::transport::Role;
-use kvm_core::engine::{Captured, Engine};
+use crate::stop;
+use crate::transport::{self, Role};
+use kvm_core::engine::{Captured, Cursor, Engine};
 use kvm_core::protocol::Message;
 use kvm_core::switcher::{Rect, Side, Size, Switcher};
+use std::io::ErrorKind;
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
@@ -47,7 +50,7 @@ impl Shared {
         let (engine, step) = std::mem::take(&mut state.engine).handle(event);
         state.engine = engine;
         if let Some(cursor) = step.cursor {
-            display::apply(cursor);
+            move_focus(cursor);
         }
         let is_lost = match (step.message, &state.link) {
             (Some(message), Some(link)) => !link.try_send(message),
@@ -65,16 +68,25 @@ fn disconnect(state: &mut State) {
     let (engine, cursor) = std::mem::take(&mut state.engine).disconnect();
     *state = State { engine, link: None };
     if let Some(cursor) = cursor {
-        display::apply(cursor);
+        move_focus(cursor);
     }
 }
 
+fn move_focus(cursor: Cursor) {
+    display::apply(cursor);
+    events::emit(Event::Focus { is_remote: cursor == Cursor::Freeze });
+}
+
 /// Serves one client at a time, until the process is stopped.
-pub fn run(listen: SocketAddr, side: Side, secret: Secret) -> Result<()> {
-    let listener = TcpListener::bind(listen).map_err(|error| format!("can't listen on {listen}: {error}"))?;
-    println!("kvm: listening on {listen}; the client is on the {side:?} side");
-    println!("kvm: Control + Option + Command + Escape brings the pointer back");
+pub fn run(listen: SocketAddr, side: Side, secret: Secret, is_child: bool) -> Result<()> {
+    let listener = TcpListener::bind(listen).map_err(|error| match error.kind() {
+        ErrorKind::AddrInUse => Problem::PortInUse.into(),
+        _ => Error::from(format!("can't listen on {listen}: {error}")),
+    })?;
     let shared = Shared::default();
+    let for_stop = shared.clone();
+    stop::when_asked(is_child, move || for_stop.disconnect())?;
+    events::emit(Event::Listening(listen.to_string()));
     let for_clients = shared.clone();
     thread::spawn(move || accept_all(&listener, side, &secret, &for_clients));
     capture::run(move |event| shared.handle(event))
@@ -85,13 +97,15 @@ fn accept_all(listener: &TcpListener, side: Side, secret: &Secret, shared: &Shar
     loop {
         match listener.accept() {
             Ok((stream, address)) => {
-                if let Err(error) = serve(stream, address, side, secret, shared, &pasteboard) {
-                    eprintln!("kvm: {address}: {error}");
-                }
+                let result = serve(stream, address, side, secret, shared, &pasteboard);
                 shared.disconnect();
+                if let Err(error) = result {
+                    events::emit(Event::problem(&error));
+                }
+                events::emit(Event::Disconnected);
             }
             Err(error) => {
-                eprintln!("kvm: can't accept a connection: {error}");
+                events::emit(Event::problem(&format!("can't accept a connection: {error}").into()));
                 thread::sleep(ACCEPT_RETRY);
             }
         }
@@ -106,21 +120,17 @@ fn serve(
     shared: &Shared,
     pasteboard: &Pasteboard,
 ) -> Result<()> {
+    let channel = transport::establish(stream, secret, Role::Server)?;
+    // Not before the handshake, since a client takes a hang-up during it for a wrong secret.
     let desktop = display::desktop()?;
     let on_ready = |link, remote| {
-        println!("kvm: {address} connected");
         shared.connect(Switcher::new(desktop, remote, side), link);
+        events::emit(Event::Connected(address.ip().to_string()));
     };
     // With every screen asleep there is no desktop to compare, and that isn't a change.
     let is_screen_current = || display::desktop().map_or(true, |now| now == desktop);
-    let local = Local {
-        secret,
-        role: Role::Server,
-        screen: size_of(desktop),
-        clipboard: pasteboard,
-        is_screen_current: &is_screen_current,
-    };
-    session::run(stream, &local, on_ready, refuse_input)
+    let local = Local { screen: size_of(desktop), clipboard: pasteboard, is_screen_current: &is_screen_current };
+    session::run(channel, &local, on_ready, refuse_input)
 }
 
 /// Only the server's keyboard and mouse are shared, so a client has no input to send.

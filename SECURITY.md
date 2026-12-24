@@ -30,4 +30,6 @@ Usa **Security > Report a vulnerability** en GitHub, y no un issue público.
 
 ## Permisos de macOS
 
-Accesibilidad y Monitoreo de entrada se conceden a la app que ejecuta `kvm`, que normalmente es tu terminal. Eso también se los da a todo lo que ejecutes en ella. La app firmada de la 0.2 lo evitará.
+La app los pide para sí misma. Si usas `kvm` desde la terminal, se conceden a tu terminal, y con ella a todo lo que ejecutes ahí.
+
+Sin un certificado de Apple, macOS no puede confirmar quién hizo la app. Descárgala solo de este repositorio, o créala tú.

@@ -1,8 +1,8 @@
 //! What a connection does on either side: greets, keeps itself alive and shares the clipboard.
 
-use crate::error::Result;
-use crate::secret::Secret;
-use crate::transport::{self, Receiver, Role, Sender};
+use crate::error::{Error, Problem, Result};
+use crate::events::{self, Event};
+use crate::transport::{Channel, Receiver, Sender};
 use kvm_core::clipboard::{Assembler, split};
 use kvm_core::protocol::{Message, PROTOCOL_VERSION};
 use kvm_core::switcher::Size;
@@ -41,8 +41,6 @@ pub fn close(stream: &TcpStream) {
 
 /// This Mac's side of a session.
 pub struct Local<'a, C> {
-    pub secret: &'a Secret,
-    pub role: Role,
     pub screen: Size,
     pub clipboard: &'a C,
     /// Whether the screens are still as they were at the start. If not, the session ends, and the next one
@@ -58,17 +56,16 @@ pub trait Clipboard: Sync {
     fn write(&self, text: &str);
 }
 
-/// Handles one connection until it ends. `on_ready` gets the peer's screen and a way to send messages,
+/// Handles one connection, after its handshake, until it ends. `on_ready` gets the peer's screen and a way to send messages,
 /// and `on_message` gets every message that isn't about the session itself.
 pub fn run<C: Clipboard>(
-    stream: TcpStream,
+    channel: Channel,
     local: &Local<C>,
     on_ready: impl FnOnce(Link, Size),
     on_message: impl FnMut(Message) -> Result<()>,
 ) -> Result<()> {
-    let closer = stream.try_clone()?;
-    let link_stream = stream.try_clone()?;
-    let (mut sender, mut receiver) = transport::establish(stream, local.secret, local.role)?;
+    let Channel { mut sender, mut receiver, stream: closer } = channel;
+    let link_stream = closer.try_clone()?;
     let Size { width, height } = local.screen;
     sender.send(&Message::Hello { version: PROTOCOL_VERSION, width, height })?;
     let peer = greet(&mut receiver)?;
@@ -80,7 +77,7 @@ pub fn run<C: Clipboard>(
         let closer = &closer;
         scope.spawn(move || {
             if let Err(error) = write_all(sender, &queue) {
-                eprintln!("kvm: can't send: {error}");
+                report(format!("can't send: {error}"));
             }
             // This also ends the reader, which reports the end of the session.
             close(closer);
@@ -99,12 +96,14 @@ pub fn run<C: Clipboard>(
     })
 }
 
+fn report(error: impl Into<Error>) {
+    events::emit(Event::problem(&error.into()));
+}
+
 fn greet(receiver: &mut Receiver) -> Result<Size> {
     match receiver.receive()? {
         Message::Hello { version: PROTOCOL_VERSION, width, height } => Ok(Size { width, height }),
-        Message::Hello { version, .. } => {
-            Err(format!("the peer speaks version {version} and this Mac speaks {PROTOCOL_VERSION}").into())
-        }
+        Message::Hello { .. } => Err(Problem::Version.into()),
         _ => Err("the peer didn't greet".into()),
     }
 }
@@ -124,13 +123,13 @@ fn watch<C: Clipboard>(local: &Local<C>, outbox: &SyncSender<Message>, stopped: 
     let mut id = 0_u32;
     while stopped.recv_timeout(WATCH_INTERVAL) == Err(RecvTimeoutError::Timeout) {
         if !(local.is_screen_current)() {
-            eprintln!("kvm: this Mac's screens changed, so the session starts again");
+            report("this Mac's screens changed, so the session starts again");
             return;
         }
         let Some(text) = local.clipboard.take_new_text() else { continue };
         id = id.wrapping_add(1);
         let Ok(chunks) = split(id, text.as_bytes()) else {
-            eprintln!("kvm: the copied text is too long to share");
+            report("the copied text is too long to share");
             continue;
         };
         for chunk in chunks {
@@ -167,6 +166,7 @@ fn read_all(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::transport::{self, Role};
     use std::io::Read;
     use std::net::TcpListener;
     use std::sync::Mutex;
@@ -193,12 +193,14 @@ mod tests {
     }
 
     fn local<'a>(
-        role: Role,
-        secret: &'a Secret,
         clipboard: &'a FakeClipboard,
         is_screen_current: &'a (dyn Fn() -> bool + Sync),
     ) -> Local<'a, FakeClipboard> {
-        Local { secret, role, screen: SCREEN, clipboard, is_screen_current }
+        Local { screen: SCREEN, clipboard, is_screen_current }
+    }
+
+    fn establish(stream: TcpStream, role: Role) -> Channel {
+        transport::establish(stream, &Zeroizing::new([7; 32]), role).unwrap()
     }
 
     fn connected_streams() -> (TcpStream, TcpStream) {
@@ -215,17 +217,16 @@ mod tests {
         let ours = FakeClipboard { copied: Mutex::new(Some(text.clone())), ..Default::default() };
         let theirs = FakeClipboard::default();
         let (got_key, key) = channel();
-        let secret = Zeroizing::new([7; 32]);
 
         thread::scope(|scope| {
             let client = scope.spawn(|| {
                 let on_message = |message| Ok(got_key.send(message)?);
-                let local = local(Role::Client, &secret, &theirs, &|| true);
-                run(client_stream, &local, |_, peer| assert_eq!(peer, SCREEN), on_message)
+                let local = local(&theirs, &|| true);
+                run(establish(client_stream, Role::Client), &local, |_, peer| assert_eq!(peer, SCREEN), on_message)
             });
             let server = scope.spawn(|| {
                 let on_ready = |link: Link, _| assert!(link.try_send(Message::Key { code: 4, pressed: true }));
-                run(server_stream, &local(Role::Server, &secret, &ours, &|| true), on_ready, |_| Ok(()))
+                run(establish(server_stream, Role::Server), &local(&ours, &|| true), on_ready, |_| Ok(()))
             });
 
             assert_eq!(key.recv_timeout(Duration::from_secs(5)).unwrap(), Message::Key { code: 4, pressed: true });
@@ -256,13 +257,13 @@ mod tests {
     fn a_change_of_screens_ends_the_session_on_both_sides() {
         let (server_stream, client_stream) = connected_streams();
         let (ours, theirs) = (FakeClipboard::default(), FakeClipboard::default());
-        let secret = Zeroizing::new([7; 32]);
         let start = Instant::now();
         thread::scope(|scope| {
-            let client = scope
-                .spawn(|| run(client_stream, &local(Role::Client, &secret, &theirs, &|| true), |_, _| (), |_| Ok(())));
-            let server = local(Role::Server, &secret, &ours, &|| false);
-            assert!(run(server_stream, &server, |_, _| (), |_| Ok(())).is_err());
+            let client = scope.spawn(|| {
+                run(establish(client_stream, Role::Client), &local(&theirs, &|| true), |_, _| (), |_| Ok(()))
+            });
+            let server = local(&ours, &|| false);
+            assert!(run(establish(server_stream, Role::Server), &server, |_, _| (), |_| Ok(())).is_err());
             assert!(client.join().unwrap().is_err());
         });
         assert!(start.elapsed() < Duration::from_secs(3));

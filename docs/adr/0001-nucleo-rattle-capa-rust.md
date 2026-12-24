@@ -23,4 +23,4 @@ La lógica vive en `core/`, en Rust que respeta el dialecto. `rustc` la compila 
 - La app corre de forma nativa, y `core/` queda listo para otros sistemas.
 - `core/` renuncia a dependencias y a parte de Rust.
 - La demostración cubre el código fuente de `core/`, y no el ejecutable.
-- Si Rattle llega a macOS, `core/` ya es compatible.
+- Si Rattle llega a macOS, `core/` ya es compatible, y entonces se migrará `app/`.

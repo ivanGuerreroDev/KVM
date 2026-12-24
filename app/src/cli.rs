@@ -15,34 +15,45 @@ Usage:
   kvm serve [--side SIDE] [--listen ADDR] Share this Mac's keyboard and mouse
   kvm connect HOST[:PORT]                 Let a server control this Mac
   kvm doctor                              Check this Mac's permissions and secret
+  kvm invite                              Show the secret again, or create it
+  kvm unpair                              Forget the secret
 
 SIDE is where the other Mac is: left, right (the default), top or bottom.
-ADDR is 0.0.0.0:24850 by default.";
+ADDR is 0.0.0.0:24850 by default.
+serve, connect and doctor take --ui, which is for the graphical app.";
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Command {
     Init,
     Pair,
-    Serve { listen: SocketAddr, side: Side },
-    Connect { server: String },
-    Doctor,
+    Invite,
+    Unpair,
+    Serve { listen: SocketAddr, side: Side, is_child: bool },
+    Connect { server: String, is_child: bool },
+    Doctor { is_child: bool },
     Help,
 }
 
 pub fn parse(arguments: &[String]) -> Result<Command> {
     let words: Vec<&str> = arguments.iter().map(String::as_str).collect();
+    let (words, is_child) = match words.as_slice() {
+        [command @ ("serve" | "connect" | "doctor"), "--ui", rest @ ..] => ([&[*command], rest].concat(), true),
+        _ => (words, false),
+    };
     match words.as_slice() {
         [] | ["help" | "-h" | "--help"] => Ok(Command::Help),
         ["init"] => Ok(Command::Init),
         ["pair"] => Ok(Command::Pair),
-        ["doctor"] => Ok(Command::Doctor),
-        ["connect", server] => Ok(Command::Connect { server: with_port(server) }),
-        ["serve", options @ ..] => parse_serve(options),
+        ["invite"] => Ok(Command::Invite),
+        ["unpair"] => Ok(Command::Unpair),
+        ["doctor"] => Ok(Command::Doctor { is_child }),
+        ["connect", server] => Ok(Command::Connect { server: with_port(server), is_child }),
+        ["serve", options @ ..] => parse_serve(options, is_child),
         _ => Err("unknown command or arguments; see `kvm help`".into()),
     }
 }
 
-fn parse_serve(options: &[&str]) -> Result<Command> {
+fn parse_serve(options: &[&str], is_child: bool) -> Result<Command> {
     let mut listen = SocketAddr::from(([0, 0, 0, 0], DEFAULT_PORT));
     let mut side = Side::Right;
     for option in options.chunks(2) {
@@ -54,7 +65,7 @@ fn parse_serve(options: &[&str]) -> Result<Command> {
             _ => return Err("unknown option; see `kvm help`".into()),
         }
     }
-    Ok(Command::Serve { listen, side })
+    Ok(Command::Serve { listen, side, is_child })
 }
 
 fn parse_side(value: &str) -> Result<Side> {
@@ -90,12 +101,16 @@ mod tests {
         assert_eq!(parse_words("").unwrap(), Command::Help);
         assert_eq!(parse_words("init").unwrap(), Command::Init);
         assert_eq!(parse_words("pair").unwrap(), Command::Pair);
-        assert_eq!(parse_words("doctor").unwrap(), Command::Doctor);
+        assert_eq!(parse_words("invite").unwrap(), Command::Invite);
+        assert_eq!(parse_words("unpair").unwrap(), Command::Unpair);
+        assert_eq!(parse_words("doctor --ui").unwrap(), Command::Doctor { is_child: true });
+        let command = parse_words("connect --ui mac.local").unwrap();
+        assert_eq!(command, Command::Connect { server: "mac.local:24850".into(), is_child: true });
         let listen = "0.0.0.0:24850".parse().unwrap();
-        assert_eq!(parse_words("serve").unwrap(), Command::Serve { listen, side: Side::Right });
+        assert_eq!(parse_words("serve").unwrap(), Command::Serve { listen, side: Side::Right, is_child: false });
         let listen = "10.0.0.1:9".parse().unwrap();
         let command = parse_words("serve --listen 10.0.0.1:9 --side top").unwrap();
-        assert_eq!(command, Command::Serve { listen, side: Side::Top });
+        assert_eq!(command, Command::Serve { listen, side: Side::Top, is_child: false });
     }
 
     #[test]

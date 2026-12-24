@@ -1,6 +1,7 @@
 //! Screens and the cursor.
 
 use crate::error::Result;
+use crate::events::{self, Event};
 use core_graphics::display::CGDisplay;
 use core_graphics::geometry::CGPoint;
 use kvm_core::engine::Cursor;
@@ -43,7 +44,7 @@ pub fn apply(cursor: Cursor) {
             .and(CGDisplay::associate_mouse_and_mouse_cursor_position(true)),
     };
     if let Err(code) = result {
-        eprintln!("kvm: can't control the cursor (error {code})");
+        events::emit(Event::problem(&format!("can't control the cursor (error {code})").into()));
     }
 }
 
