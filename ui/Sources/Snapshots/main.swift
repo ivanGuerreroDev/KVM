@@ -1,7 +1,7 @@
 // Draws each screen, in light and dark, to PNG files in the folder given as the argument.
 
 import AppKit
-import KVMKit
+import SidehopKit
 import SwiftUI
 
 private let secret = String(repeating: "0f", count: 32)
@@ -55,7 +55,7 @@ private let samples = [
 
 @MainActor
 private func draw(_ sample: Sample, _ appearance: NSAppearance.Name, to folder: URL) async throws {
-    let suite = "kvm-snapshots"
+    let suite = "sidehop-snapshots"
     guard let defaults = UserDefaults(suiteName: suite) else { return }
     defaults.removePersistentDomain(forName: suite)
     let engine = SampleEngine()

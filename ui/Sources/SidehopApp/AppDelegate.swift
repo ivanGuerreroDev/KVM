@@ -1,5 +1,5 @@
 import AppKit
-import KVMKit
+import SidehopKit
 import Observation
 import SwiftUI
 
@@ -13,7 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private lazy var window = makeWindow()
 
     private static var engine: URL {
-        Bundle.main.bundleURL.appending(path: "Contents/Helpers/kvm-engine")
+        Bundle.main.bundleURL.appending(path: "Contents/Helpers/sidehop-engine")
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -61,7 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: ContentView.size),
             styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: false)
-        window.title = "KVM"
+        window.title = "Sidehop"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
@@ -81,9 +81,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.autoenablesItems = false
         stateItem.isEnabled = false
         toggleItem.target = self
-        let open = NSMenuItem(title: "Abrir KVM…", action: #selector(showWindow), keyEquivalent: "")
+        let open = NSMenuItem(title: "Abrir Sidehop…", action: #selector(showWindow), keyEquivalent: "")
         open.target = self
-        let quit = NSMenuItem(title: "Salir de KVM", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Salir de Sidehop", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         menu.items = [stateItem, toggleItem, .separator(), open, .separator(), quit]
         return menu
     }
@@ -91,9 +91,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// Without this menu, the usual shortcuts wouldn't work in the window.
     private func makeMainMenu() -> NSMenu {
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Ocultar KVM", action: #selector(NSApplication.hide), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Ocultar Sidehop", action: #selector(NSApplication.hide), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Salir de KVM", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Salir de Sidehop", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         let windowMenu = NSMenu(title: "Ventana")
         windowMenu.addItem(withTitle: "Cerrar", action: #selector(NSWindow.performClose), keyEquivalent: "w")
         windowMenu.addItem(withTitle: "Minimizar", action: #selector(NSWindow.performMiniaturize), keyEquivalent: "m")
@@ -110,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func updateStatusItem() {
         withObservationTracking {
             let (symbol, description) = switch model.status {
-            case .off: ("keyboard", "KVM en pausa")
+            case .off: ("keyboard", "Sidehop en pausa")
             case .waiting: ("keyboard.badge.ellipsis", "Esperando a la otra Mac")
             case .connected(isRemote: false): ("keyboard.fill", "Conectadas")
             case .connected(isRemote: true): ("cursorarrow.rays", "Estás en la otra Mac")

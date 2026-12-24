@@ -30,5 +30,5 @@ if [[ ! -x $rattle/rattle/build/rattle ]]; then
     (cd "$rattle/rattle" && ./bootstrap.sh)
 fi
 
-bazel build //core:kvm_core
-echo "Rattle accepts kvm_core."
+bazel build //core:sidehop_core
+echo "Rattle accepts sidehop_core."

@@ -7,8 +7,8 @@ use core_graphics::event::{
 };
 use core_graphics::event_source::{CGEventSource, CGEventSourceStateID};
 use core_graphics::geometry::CGPoint;
-use kvm_core::inputs::{HeldInputs, Input};
-use kvm_core::protocol::Message;
+use sidehop_core::inputs::{HeldInputs, Input};
+use sidehop_core::protocol::Message;
 
 const BUTTON_LEFT: u8 = 0;
 const BUTTON_RIGHT: u8 = 1;
@@ -132,7 +132,7 @@ impl Drop for Injector {
                 Input::Button(button) => Message::MouseButton { button, pressed: false, clicks: 1 },
             };
             if let Err(error) = self.apply(&release) {
-                eprintln!("kvm: can't release {input:?}: {error}");
+                eprintln!("sidehop: can't release {input:?}: {error}");
             }
         }
     }

@@ -510,27 +510,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "kvm"
-version = "0.2.1"
-dependencies = [
- "core-foundation",
- "core-graphics",
- "getrandom 0.4.4",
- "kvm_core",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "rpassword",
- "signal-hook",
- "snow",
- "zeroize",
-]
-
-[[package]]
-name = "kvm_core"
-version = "0.2.1"
-
-[[package]]
 name = "libc"
 version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -928,6 +907,27 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "sidehop"
+version = "0.3.0"
+dependencies = [
+ "core-foundation",
+ "core-graphics",
+ "getrandom 0.4.4",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "rpassword",
+ "sidehop_core",
+ "signal-hook",
+ "snow",
+ "zeroize",
+]
+
+[[package]]
+name = "sidehop_core"
+version = "0.3.0"
 
 [[package]]
 name = "signal-hook"

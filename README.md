@@ -1,66 +1,68 @@
-# KVM
+<div align="center">
 
-Usa un solo teclado, un solo mouse y un solo portapapeles en dos Mac, por la red local y sin hardware adicional. Empuja el puntero contra un borde de la pantalla y pasa a la otra Mac.
+<img src="site/logo.svg" width="128" height="128" alt="">
 
-> [!WARNING]
-> **Versión 0.2, en desarrollo.** Los tests cubren la lógica, el cifrado, la sesión completa en una sola máquina y el estado de la app. Todavía no se ha probado entre dos Mac reales, y Rattle todavía no ha verificado el núcleo.
+# Sidehop
 
-## Qué hace
+**One keyboard and mouse for two Macs.**
 
-- **App nativa**: vive en la barra de menú y se configura en un minuto.
-- **Teclado y mouse**: teclas, modificadores, clics, doble clic, arrastre y scroll.
-- **Portapapeles**: texto de hasta 1 MiB, en ambos sentidos. Omite lo que los gestores de contraseñas marcan como privado.
-- **Cifrado**: todo viaja con Noise, y solo se conectan Mac que comparten un secreto de 256 bits.
-- **Sin teclas pegadas**: cada tecla se suelta en la Mac donde se presionó, y al perder la conexión se suelta todo.
-- **Salida de emergencia**: `Control + Option + Command + Escape` devuelve el puntero.
+Push the pointer past the edge of your screen and it hops to the Mac beside it.<br>
+Your keyboard and your clipboard go with it.
 
-## Instalación
+[Website](https://ivanguerrerodev.github.io/Sidehop/) · [Download](https://github.com/ivanGuerreroDev/Sidehop/releases/latest) · [Guide](https://ivanguerrerodev.github.io/Sidehop/docs/) · [Español](README.es.md)
 
-Necesitas macOS 14 o posterior en ambas Mac, con Apple Silicon o Intel.
+[![CI](https://github.com/ivanGuerreroDev/Sidehop/actions/workflows/ci.yml/badge.svg)](https://github.com/ivanGuerreroDev/Sidehop/actions/workflows/ci.yml)
 
-1. Consigue `KVM-0.2.1.dmg` de [Releases](https://github.com/ivanGuerreroDev/KVM/releases), o [créalo tú](CONTRIBUTING.md#crear-el-instalador).
-2. Ábrelo y arrastra **KVM** a **Aplicaciones**.
-3. La primera vez, macOS avisa que no puede comprobar la app, porque todavía no está certificada por Apple. Pulsa **Listo**, abre **Ajustes del Sistema > Privacidad y seguridad** y pulsa **Abrir igualmente**.
+<img src="site/hop.svg" width="820" alt="A pointer copies text on one Mac, hops to the Mac beside it and pastes it there">
 
-## Uso
+</div>
 
-1. **En la Mac del teclado**, abre KVM y elige «La que tiene el teclado y el mouse». Pulsa **Copiar código**.
-2. **En la otra**, abre KVM, elige «La otra Mac» y pulsa **Pegar código**. Si ambas usan la misma cuenta de Apple, basta con copiar y pegar. Si no, envíate el código por un medio privado, porque quien lo tenga puede controlar tus Mac.
-3. **En ambas**, concede los permisos que pide la app.
-4. En el dibujo, mueve la otra Mac al lado donde la tienes. Empuja el puntero contra ese borde para pasar.
+## What it does
 
-KVM queda en la barra de menú, desde donde puedes pausarlo.
+- **Pointer and keyboard**: clicks, double-clicks, dragging, scrolling and every shortcut go to the Mac that has the pointer.
+- **Clipboard**: text of up to 1 MiB, in both directions. It skips what password managers mark as private.
+- **Encrypted**: traffic goes straight between your Macs with the [Noise](https://noiseprotocol.org) protocol and a 256-bit secret. No servers, accounts or telemetry.
+- **No stuck keys**: each key is released on the Mac where you pressed it, and losing the connection releases everything.
+- **Always a way back**: `Control + Option + Command + Escape` returns the pointer.
+- **A native app**: SwiftUI in the menu bar, with a Rust engine.
 
-### Si algo falla
+If both Macs use the same Apple Account, Apple's Universal Control is built in and also moves files. Sidehop is for Macs that don't, such as one for work and one of your own, and for people who want to read the code that sees their keyboard.
 
-| Problema | Solución |
-|---|---|
-| El puntero quedó en la otra Mac | `Control + Option + Command + Escape` |
-| Tras actualizar KVM, el permiso aparece activado pero la app lo sigue pidiendo | Quita KVM de la lista con el botón **−** y concédelo otra vez. Pasa porque la app aún no tiene un certificado. |
-| macOS pregunta si KVM puede pegar desde otras apps | Permítelo: así se comparte el portapapeles |
-| No encuentra la otra Mac | Comprueba que ambas estén en la misma red, y que KVM esté permitido en **Privacidad y seguridad > Red local** |
+## Install
 
-### Desde la terminal
+You need macOS 14 or later on both Macs, with Apple silicon or Intel.
 
-`cargo install --path app --locked` instala el comando `kvm`, que hace lo mismo sin la app. `kvm help` muestra cómo usarlo. Los permisos se conceden entonces a tu terminal.
+1. Download `Sidehop.dmg` from the [latest release](https://github.com/ivanGuerreroDev/Sidehop/releases/latest) and drag **Sidehop** to **Applications**, on both Macs.
+2. Apple hasn't certified the app, so macOS blocks the first launch. Click **Done**, then **System Settings > Privacy & Security > Open Anyway**.
+3. On the Mac with the keyboard, copy the code. On the other one, paste it.
+4. Allow the permissions, and choose the side where the other Mac is.
 
-## Relación con Rattle
+The app's interface is in Spanish for now. The [guide](https://ivanguerrerodev.github.io/Sidehop/docs/) translates each step and covers common problems.
 
-La lógica del proyecto está en [`core/`](core/src), escrita para el dialecto Rust de [Rattle](https://github.com/anthropics/rattle), el lenguaje verificable de Anthropic. Rattle solo genera ejecutables para Linux x86-64, así que **el programa que corre en tu Mac lo compila `rustc`**, y Rattle queda como verificador de ese mismo código fuente. [docs/RATTLE.md](docs/RATTLE.md) explica qué se puede afirmar y qué no.
+## Status
 
-## Documentación
+This is an early version. Crossing between two real Macs works, and automated tests cover the logic, the encryption and the setup screens. These are still open:
 
-| Documento | Contenido |
-|---|---|
-| [SPEC](docs/SPEC.md) | Qué debe hacer el producto, y el estado de cada requisito |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | Los módulos, los hilos y el recorrido de un evento |
-| [PROTOCOL](docs/PROTOCOL.md) | El formato exacto de lo que viaja por la red |
-| [RATTLE](docs/RATTLE.md) | Cómo se usa Rattle y cómo ejecutar la verificación |
-| [ROADMAP](docs/ROADMAP.md) | Lo que sigue |
-| [Decisiones](docs/adr) | Por qué el diseño es así |
-| [SECURITY](SECURITY.md) | El modelo de amenazas y cómo reportar un problema |
-| [CONTRIBUTING](CONTRIBUTING.md) | Cómo desarrollar y probar |
+- Latency hasn't been measured, and the Intel build hasn't been tried on an Intel Mac.
+- No outside expert has audited the security. Read the [threat model](SECURITY.md) (in Spanish).
+- [Rattle](https://github.com/anthropics/rattle) hasn't checked the core yet.
 
-## Licencia
+## Why Rattle
+
+The logic in [`core/`](core/src) is written for the Rust dialect of Rattle, Anthropic's verifiable language, with no dependencies and no `unsafe`. Rattle only builds programs for x86-64 Linux, so **what runs on your Mac is compiled by `rustc`**, and Rattle is meant to check that same source. The rest of the app will move to Rattle when it supports macOS. [docs/RATTLE.md](docs/RATTLE.md) says what can and can't be claimed.
+
+## Contribute
+
+```sh
+cargo test --workspace
+./scripts/test-ui.sh
+./scripts/build-dmg.sh
+```
+
+Good places to start: an English interface, finding the other Mac automatically, and images on the clipboard. Issues in English or Spanish are welcome.
+
+The technical documents are in Spanish: [contributing](CONTRIBUTING.md), [specification](docs/SPEC.md), [architecture](docs/ARCHITECTURE.md), [wire protocol](docs/PROTOCOL.md), [design decisions](docs/adr) and [roadmap](docs/ROADMAP.md).
+
+## License
 
 [MIT](LICENSE)

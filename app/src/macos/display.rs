@@ -8,8 +8,8 @@ use core_foundation::string::{CFString, CFStringRef};
 use core_graphics::base::CGError;
 use core_graphics::display::CGDisplay;
 use core_graphics::geometry::CGPoint;
-use kvm_core::engine::Cursor;
-use kvm_core::switcher::{Rect, Size};
+use sidehop_core::engine::Cursor;
+use sidehop_core::switcher::{Rect, Size};
 
 /// The smallest rectangle that has every screen.
 pub fn desktop() -> Result<Rect> {

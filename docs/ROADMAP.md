@@ -23,7 +23,12 @@ Los identificadores son los de la [especificación](SPEC.md).
 - [ ] Varias pantallas no alineadas, y todas las del cliente
 - [ ] Teclas multimedia (IN-7)
 
-## 0.3: portapapeles completo
+## 0.3: Sidehop
+
+- [x] Nombre propio, página web y primera descarga pública
+- [ ] App en inglés
+
+## 0.4: portapapeles completo
 
 - [ ] Imágenes y texto con formato (CB-5)
 - [ ] Archivos (CB-5)

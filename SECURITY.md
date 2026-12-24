@@ -24,12 +24,12 @@ Usa **Security > Report a vulnerability** en GitHub, y no un issue público.
 
 ## Recomendaciones
 
-- Usa `kvm serve --listen` con la dirección de tu red privada, para no escuchar en todas.
+- Usa `sidehop serve --listen` con la dirección de tu red privada, para no escuchar en todas.
 - No abras el puerto a internet.
-- Si el secreto pudo filtrarse, borra `~/.config/kvm/secret` en ambas Mac y empareja otra vez.
+- Si el secreto pudo filtrarse, borra `~/.config/sidehop/secret` en ambas Mac y empareja otra vez.
 
 ## Permisos de macOS
 
-La app los pide para sí misma. Si usas `kvm` desde la terminal, se conceden a tu terminal, y con ella a todo lo que ejecutes ahí.
+La app los pide para sí misma. Si usas `sidehop` desde la terminal, se conceden a tu terminal, y con ella a todo lo que ejecutes ahí.
 
 Sin un certificado de Apple, macOS no puede confirmar quién hizo la app. Descárgala solo de este repositorio, o créala tú.

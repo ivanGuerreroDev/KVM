@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Sidehop</title>
+<meta name="description" content="Instala Sidehop, empareja dos Mac, resuelve problemas comunes y conoce cómo funciona y qué protege.">
+<link rel="canonical" href="https://ivanguerrerodev.github.io/Sidehop/es/docs/">
+<link rel="alternate" hreflang="en" href="https://ivanguerrerodev.github.io/Sidehop/docs/">
+<link rel="alternate" hreflang="es" href="https://ivanguerrerodev.github.io/Sidehop/es/docs/">
+<link rel="alternate" hreflang="x-default" href="https://ivanguerrerodev.github.io/Sidehop/docs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guía de Sidehop">
+<meta property="og:description" content="Instala Sidehop, empareja dos Mac, resuelve problemas comunes y conoce cómo funciona y qué protege.">
+<meta property="og:url" content="https://ivanguerrerodev.github.io/Sidehop/es/docs/">
+<meta property="og:image" content="https://ivanguerrerodev.github.io/Sidehop/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1550e6">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header><nav class="in">
+  <a class="brand" href="../../es/"><img src="../../logo.svg" width="40" height="40" alt="">Sidehop</a>
+  <a href="../../es/docs/">Guía</a>
+  <a href="../../docs/" hreflang="en" lang="en">English</a>
+  <a href="https://github.com/ivanGuerreroDev/Sidehop">GitHub</a>
+</nav></header>
+<div class="band" style="padding-block:0"><div class="in guide">
+<nav class="toc" aria-label="Guía"><a href="#instalar">Instalar</a><a href="#configurar">Configurar</a><a href="#usar">Usarlo a diario</a><a href="#problemas">Resolver un problema</a><a href="#actualizar">Actualizar o quitar</a><a href="#limites">Conocer los límites</a><a href="#terminal">Usarlo desde la terminal</a><a href="#funciona">Cómo funciona</a><a href="#seguridad">Seguridad</a><a href="#rattle">Rattle</a><a href="#compilar">Compilar y contribuir</a></nav>
+<main id="main"><h1>Guía</h1><p>Cómo instalar Sidehop, usarlo a diario y arreglarlo si algo falla.</p>
+<section id="instalar"><h2>Instalar</h2><p>Necesitas dos Mac en la misma red, ambas con macOS 14 o posterior. Haz esto en cada una.</p>
+<ol><li><a href="https://github.com/ivanGuerreroDev/Sidehop/releases/latest/download/Sidehop.dmg">Descarga Sidehop.dmg</a>, ábrelo y arrastra <b>Sidehop</b> a <b>Aplicaciones</b>.</li>
+<li>Ábrelo. Apple no ha certificado la app, así que macOS avisa que no puede comprobarla. Pulsa <b>Listo</b>, y no <b>Mover a la papelera</b>.</li>
+<li>Ve a <b>Ajustes del Sistema &gt; Privacidad y seguridad</b>, baja hasta <b>Seguridad</b> y pulsa <b>Abrir igualmente</b>.</li></ol>
+<p>Solo se hace una vez por versión. Si prefieres no confiar en una descarga, <a href="#compilar">créala tú</a>.</p></section>
+<section id="configurar"><h2>Configurar</h2><ol><li><b>En la Mac del teclado</b>, elige <b>La que tiene el teclado y el mouse</b> y pulsa <b>Copiar código</b>.</li>
+<li><b>En la otra</b>, elige <b>La otra Mac</b> y pulsa <b>Pegar código</b>. Si ambas usan la misma cuenta de Apple, lo que copias en una se puede pegar en la otra. Si no, envíate el código por un medio privado.</li>
+<li><b>En ambas</b>, pulsa <b>Permitir…</b> junto a cada permiso y activa Sidehop en la lista que se abre.</li>
+<li><b>En la Mac del teclado</b>, haz clic en el lado del dibujo donde está la otra.</li></ol>
+<div class="note"><p>Cuida el código como una contraseña. Quien lo tenga y esté en tu red puede controlar la otra Mac.</p></div>
+<h3>Permisos</h3><div class="scroll"><table><thead><tr><th>Permiso</th><th>Dónde</th><th>Para qué</th></tr></thead><tbody><tr><td>Accesibilidad</td><td>Ambas Mac</td><td>Mover el puntero y escribir en la otra Mac, sin que esas teclas lleguen a la primera</td></tr><tr><td>Monitoreo de entrada</td><td>La Mac del teclado</td><td>Saber qué tecla presionas</td></tr><tr><td>Red local</td><td>Ambas, si macOS pregunta</td><td>Llegar a la otra Mac</td></tr></tbody></table></div></section>
+<section id="usar"><h2>Usarlo a diario</h2><ul><li><b>Pasar</b>: empuja el puntero contra el borde que elegiste. No basta con tocarlo, hay que seguir moviendo hacia afuera.</li>
+<li><b>Volver</b>: cruza el mismo borde, o pulsa <kbd>Control</kbd> <kbd>Option</kbd> <kbd>Command</kbd> <kbd>Escape</kbd>.</li>
+<li><b>Arrastrar</b>: mientras mantienes un botón del mouse, el puntero se queda en la Mac donde lo presionaste.</li>
+<li><b>Copiar y pegar</b>: usa <kbd>⌘C</kbd> y <kbd>⌘V</kbd> como siempre. El texto que copias después de conectar se comparte en ambos sentidos.</li>
+<li><b>Pausar</b>: pulsa <b>Pausar</b> en la ventana, o usa el icono de la barra de menú. Cerrar la ventana no detiene Sidehop.</li>
+<li><b>Abrir al iniciar sesión</b>: actívalo en la ventana.</li></ul></section>
+<section id="problemas"><h2>Resolver un problema</h2><div class="scroll"><table><thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El puntero quedó en la otra Mac</td><td>Pulsa <kbd>Control</kbd> <kbd>Option</kbd> <kbd>Command</kbd> <kbd>Escape</kbd>.</td></tr><tr><td>Un permiso está activado, pero Sidehop lo sigue pidiendo</td><td>Quita Sidehop de la lista con el botón <b>−</b> y permítelo otra vez. Pasa al actualizar, porque la app no está certificada.</td></tr><tr><td>No encuentra la otra Mac</td><td>Comprueba que ambas estén en la misma red y que Sidehop esté activado en <b>Privacidad y seguridad &gt; Red local</b>. Las redes de invitados y de oficina suelen impedir que los equipos se vean.</td></tr><tr><td>Dice que los códigos no coinciden</td><td>Pulsa <b>Empezar de nuevo…</b> en la otra Mac y pega el código otra vez.</td></tr><tr><td>Dice que las versiones son distintas</td><td>Instala la misma versión en ambas Mac.</td></tr><tr><td>macOS pregunta si Sidehop puede pegar desde otras apps</td><td>Permítelo. Así se comparte el portapapeles.</td></tr><tr><td>Las teclas no llegan a la otra Mac con un campo de contraseña activo</td><td>macOS lo impide a propósito. Haz clic fuera del campo en la Mac del teclado.</td></tr></tbody></table></div><p>¿Nada funciona? <a href="https://github.com/ivanGuerreroDev/Sidehop/issues">Abre un issue</a> con tu versión de macOS y lo que ves. Nunca incluyas el código.</p></section>
+<section id="actualizar"><h2>Actualizar o quitar</h2><p><b>Para actualizar</b>, cierra Sidehop, arrastra la versión nueva a Aplicaciones y reemplaza la anterior. Hazlo en ambas Mac. Quizás macOS vuelva a pedir los permisos.</p>
+<p><b>Para quitarlo</b>, desactiva <b>Abrir al iniciar sesión</b>, pulsa <b>Empezar de nuevo…</b> para borrar el secreto, cierra la app y muévela a la papelera. Después quítala de <b>Accesibilidad</b> y de <b>Monitoreo de entrada</b>.</p></section>
+<section id="limites"><h2>Conocer los límites</h2><ul><li>Una Mac con el teclado y otra Mac a la vez.</li><li>El portapapeles solo lleva texto, hasta 1 MiB.</li>
+<li>Las teclas multimedia y los gestos del trackpad se quedan en la Mac del teclado. El desplazamiento sí pasa.</li>
+<li>En la otra Mac, el puntero solo usa la pantalla principal.</li>
+<li>Si tus pantallas no están alineadas, parte del borde compartido puede quedar inalcanzable.</li>
+<li>Cada Mac aplica su propia distribución de teclado, así que pon la misma en ambas.</li><li>No funciona antes de iniciar sesión.</li></ul></section>
+<section id="terminal"><h2>Usarlo desde la terminal</h2><p>El mismo motor funciona sin la app. Necesita <a href="https://rustup.rs">Rust</a>, y macOS le da los permisos a tu terminal.</p><pre><code>cargo install --git https://github.com/ivanGuerreroDev/Sidehop --locked sidehop</code></pre><div class="scroll"><table><thead><tr><th>Comando</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>sidehop init</code></td><td>Crea el secreto y lo muestra, en la primera Mac</td></tr><tr><td><code>sidehop pair</code></td><td>Pide ese secreto, en la otra Mac</td></tr><tr><td><code>sidehop serve --side left</code></td><td>Comparte el teclado y el mouse de esta Mac. El lado es <code>left</code>, <code>right</code>, <code>top</code> o <code>bottom</code></td></tr><tr><td><code>sidehop connect mi-mac.local</code></td><td>Deja que esa Mac controle esta</td></tr><tr><td><code>sidehop doctor</code></td><td>Revisa los permisos y el secreto</td></tr><tr><td><code>sidehop invite</code></td><td>Muestra el secreto otra vez</td></tr><tr><td><code>sidehop unpair</code></td><td>Borra el secreto</td></tr></tbody></table></div><p>Para escuchar en una sola dirección, agrega <code>--listen 192.168.1.10:24850</code> a <code>serve</code>.</p></section>
+<section id="funciona"><h2>Cómo funciona</h2><ol><li>La Mac del teclado lee cada evento antes que cualquier app.</li>
+<li>Una pieza pequeña de lógica pura decide a qué Mac le toca.</li>
+<li>Si le toca a la otra, el evento se oculta de las apps locales, se cifra y se envía por TCP, en el puerto 24850.</li>
+<li>La otra Mac comprueba el mensaje y crea ahí el mismo evento.</li></ol>
+<p>La ventana y el icono de la barra de menú son una app en SwiftUI. El motor es otro programa, en Rust, así que un fallo de la interfaz no puede retener tu teclado: si la app muere, el motor suelta todo y termina.</p>
+<p>Los detalles están en el repositorio: <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/SPEC.md">especificación</a>, <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/ARCHITECTURE.md">arquitectura</a>, <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/PROTOCOL.md">protocolo de red</a> y <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/adr">decisiones de diseño</a>.</p></section>
+<section id="seguridad"><h2>Seguridad</h2><div class="scroll"><table><thead><tr><th>Si alguien…</th><th>Entonces…</th></tr></thead><tbody><tr><td>escucha tu red</td><td>ve tráfico cifrado, con claves nuevas en cada sesión</td></tr><tr><td>se hace pasar por una de tus Mac</td><td>no puede conectarse sin el secreto de 256 bits</td></tr><tr><td>altera o repite un mensaje</td><td>la conexión termina</td></tr><tr><td>usa otra cuenta en tu Mac</td><td>no puede leer el secreto, que está en <code>~/.config/sidehop/secret</code></td></tr></tbody></table></div>
+<h3>Contra qué no protege</h3>
+<ul><li><b>Una Mac comprometida.</b> Quien controla la Mac del teclado controla la otra. Quien controla la otra puede leer y reemplazar el portapapeles compartido.</li>
+<li><b>Los retrasos.</b> Quien controle la red puede demorar los mensajes, y tus teclas llegarían tarde.</li>
+<li><b>El ritmo del tráfico.</b> Quien escuche puede saber cuándo escribes, pero no qué.</li></ul>
+<p>Ningún experto externo ha auditado Sidehop. No abras su puerto a internet. Para avisar de una vulnerabilidad, <a href="https://github.com/ivanGuerreroDev/Sidehop/security/advisories/new">hazlo en privado en GitHub</a>.</p></section>
+<section id="rattle"><h2>Rattle</h2><p><a href="https://github.com/anthropics/rattle">Rattle</a> es un lenguaje de Anthropic parecido a Rust que sirve para demostrar propiedades de un programa. Solo genera programas para Linux en x86-64, así que todavía no puede crear una app para Mac.</p>
+<p>Por eso la lógica de Sidehop está en el dialecto Rust que acepta Rattle, y <code>rustc</code> compila lo que corre en tu Mac. <b>Rattle todavía no ha revisado el código</b>, así que no describas Sidehop como verificado. Cuando Rattle soporte macOS, el resto se pasará a él. <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/RATTLE.md">Más detalles</a>.</p></section>
+<section id="compilar"><h2>Compilar y contribuir</h2><p>Necesitas Rust y las Command Line Tools de Apple. No hace falta Xcode.</p><pre><code>git clone https://github.com/ivanGuerreroDev/Sidehop.git
+cd Sidehop
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+./scripts/build-dmg.sh</code></pre>
+<p>El instalador queda en <code>dist/</code>. Estos comandos ejecutan todas las pruebas:</p>
+<pre><code>cargo test --workspace
+./scripts/test-ui.sh</code></pre>
+<p>Buenos puntos para empezar: la interfaz en inglés, encontrar la otra Mac automáticamente y las imágenes en el portapapeles. Lee <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/CONTRIBUTING.md">cómo contribuir</a> y la <a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/ROADMAP.md">hoja de ruta</a>.</p></section>
+</main>
+</div></div>
+<footer><div class="in"><p>Licencia MIT. Hecho por <a href="https://github.com/ivanGuerreroDev">Ivan Guerrero</a>. Sin relación con Apple.</p><a href="../../es/docs/">Guía</a><a href="../../es/docs/#seguridad">Seguridad</a><a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/ROADMAP.md">Hoja de ruta</a><a href="https://github.com/ivanGuerreroDev/Sidehop/issues">Issues</a></div></footer>
+</body>
+</html>

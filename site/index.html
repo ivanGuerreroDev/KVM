@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidehop: one keyboard and mouse for two Macs</title>
+<meta name="description" content="Move your pointer past the edge of the screen to control the Mac beside it. Shares keyboard, mouse and clipboard, encrypted, over your own network. Free and open source.">
+<link rel="canonical" href="https://ivanguerrerodev.github.io/Sidehop/">
+<link rel="alternate" hreflang="en" href="https://ivanguerrerodev.github.io/Sidehop/">
+<link rel="alternate" hreflang="es" href="https://ivanguerrerodev.github.io/Sidehop/es/">
+<link rel="alternate" hreflang="x-default" href="https://ivanguerrerodev.github.io/Sidehop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sidehop: one keyboard and mouse for two Macs">
+<meta property="og:description" content="Move your pointer past the edge of the screen to control the Mac beside it. Shares keyboard, mouse and clipboard, encrypted, over your own network. Free and open source.">
+<meta property="og:url" content="https://ivanguerrerodev.github.io/Sidehop/">
+<meta property="og:image" content="https://ivanguerrerodev.github.io/Sidehop/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1550e6">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="in">
+  <a class="brand" href="./"><img src="./logo.svg" width="40" height="40" alt="">Sidehop</a>
+  <a href="./docs/">Guide</a>
+  <a href="./es/" hreflang="es" lang="es">Español</a>
+  <a href="https://github.com/ivanGuerreroDev/Sidehop">GitHub</a>
+</nav></header>
+<main id="main">
+<section class="hero"><div class="in">
+  <h1>One keyboard and mouse for two Macs</h1>
+  <div>
+    <p>Push the pointer past the edge of your screen and it hops to the Mac beside it. Your keyboard and your clipboard go with it.</p>
+    <div class="go"><a class="button" href="https://github.com/ivanGuerreroDev/Sidehop/releases/latest/download/Sidehop.dmg">Download for Mac</a><a class="button quiet" href="https://github.com/ivanGuerreroDev/Sidehop">Star on GitHub</a></div>
+    <p class="small">Free and open source. macOS 14 or later, Apple silicon or Intel. The app’s interface is in Spanish for now, and an English one is planned.</p>
+  </div>
+  <div class="scene"><img src="./hop.svg" width="1200" height="560" alt="A pointer copies text on one Mac, hops to the Mac beside it and pastes it there"></div>
+</div></section>
+<div class="floor"><p data-idle="Copy on one Mac, hop, paste on the other." data-near="This is the Mac with the keyboard. Now cross to the right." data-far="You hopped. Your keyboard types here now.">Copy on one Mac, hop, paste on the other.</p></div>
+
+<section class="band"><div class="in">
+  <h2>Everything on your desk works on both</h2>
+  <div class="three"><div><h3>Pointer</h3><p>Move, click, double-click, drag and scroll. It leaves one screen and enters the other at the same height, and hides on the Mac you left.</p></div><div><h3>Keyboard</h3><p>Every key and shortcut goes to the Mac that has the pointer. Each key is released where you pressed it, so <kbd>Shift</kbd> doesn’t stay stuck when you cross.</p></div><div><h3>Clipboard</h3><p>Copy text on either Mac and paste it on the other, up to 1 MiB. What password managers mark as private is skipped.</p></div></div>
+</div></section>
+
+<section class="band steps"><div class="in">
+  <h2>Set up in three steps</h2>
+  <ol class="three"><li><picture><source srcset="./img/welcome-dark.png" media="(prefers-color-scheme: dark)"><img src="./img/welcome-light.png" width="880" height="1160" loading="lazy" alt="Sidehop asks whether this Mac has the keyboard and mouse or is the other one"></picture><div><h3>Say which Mac is which</h3><p>Install Sidehop on both. One has the keyboard and the mouse, and the other one receives them.</p></div></li><li><picture><source srcset="./img/permissions-dark.png" media="(prefers-color-scheme: dark)"><img src="./img/permissions-light.png" width="880" height="1160" loading="lazy" alt="Sidehop lists the two macOS permissions and shows which one is missing"></picture><div><h3>Copy a code, allow access</h3><p>Paste the pairing code on the other Mac. Then allow the permissions that macOS requires.</p></div></li><li><picture><source srcset="./img/connected-dark.png" media="(prefers-color-scheme: dark)"><img src="./img/connected-light.png" width="880" height="1160" loading="lazy" alt="A drawing of both Macs, with the pointer on the other one"></picture><div><h3>Put the other Mac in its place</h3><p>Left, right, above or below. From then on Sidehop stays in the menu bar.</p></div></li></ol>
+</div></section>
+
+<section class="band safe"><div class="in">
+  <h2>Your keystrokes stay between your Macs</h2>
+  <div class="three"><div><span class="figure">256 bits</span><h3>One secret, made on your Mac</h3><p>Only Macs that share it can connect. Traffic is encrypted with the <a href="https://noiseprotocol.org">Noise</a> protocol, with new keys for each session.</p></div><div><span class="figure">0 servers</span><h3>No account and no telemetry</h3><p>Your two Macs talk directly over your local network. Nothing goes through the internet.</p></div><div><span class="figure">⌃⌥⌘ Esc</span><h3>A way back, always</h3><p>This shortcut returns the pointer at once. If the connection drops, you get your Mac back within about five seconds.</p></div></div>
+</div></section>
+
+<section class="split">
+  <div><h2>Use Sidehop when</h2><ul class="plain"><li>Your Macs use different Apple Accounts, such as one for work and one of your own.</li><li>You want to read, build and change the code that sees your keyboard.</li><li>You’d rather pair with a code than sign in to anything.</li></ul></div>
+  <div><h2>Use something else when</h2><ul class="plain"><li>Both Macs share an Apple Account. Apple’s Universal Control is built in, and it also moves files.</li><li>One of the computers runs Windows or Linux. Look at <a href="https://github.com/deskflow/deskflow">Deskflow</a> or <a href="https://github.com/feschber/lan-mouse">Lan Mouse</a>.</li><li>You need images or files on the clipboard. They are on the roadmap.</li></ul></div>
+</section>
+
+<section class="band"><div class="in two">
+  <div><h2>It’s an early version</h2><p>Crossing between two real Macs works. Automated tests cover the logic, the encryption and the setup screens. Latency hasn’t been measured yet, and the Intel build hasn’t been tried on an Intel Mac.</p><p>Apple hasn’t certified the app, so macOS asks you to confirm the first launch. <a href="./docs/#install">The guide shows how</a>. If something fails, <a href="https://github.com/ivanGuerreroDev/Sidehop/issues">open an issue</a>.</p></div>
+  <div><h2>Built to be proven</h2><p>The logic that decides where each key goes has no dependencies and no unsafe code. It is written for the Rust dialect of <a href="https://github.com/anthropics/rattle">Rattle</a>, Anthropic’s verifiable language.</p><p>Rattle hasn’t checked it yet, and it doesn’t build Mac apps, so today the app is compiled as ordinary Rust, with a SwiftUI interface.</p></div>
+</div></section>
+</main>
+<footer><div class="in"><p>MIT licensed. Made by <a href="https://github.com/ivanGuerreroDev">Ivan Guerrero</a>. Not affiliated with Apple.</p><a href="./docs/">Guide</a><a href="./docs/#security">Security</a><a href="https://github.com/ivanGuerreroDev/Sidehop/blob/main/docs/ROADMAP.md">Roadmap (Spanish)</a><a href="https://github.com/ivanGuerreroDev/Sidehop/issues">Issues</a></div></footer>
+<script src="./hop.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import AppKit
-import KVMKit
+import SidehopKit
 
 let app = NSApplication.shared
 let delegate = AppDelegate()

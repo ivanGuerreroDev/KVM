@@ -63,12 +63,14 @@ pub fn emit(event: Event) {
 pub fn format(event: &Event, style: Style) -> Option<String> {
     let line = match (style, event) {
         (Style::Text, Event::Listening(address)) => {
-            format!("kvm: listening on {address}\nkvm: Control + Option + Command + Escape brings the pointer back")
+            format!(
+                "sidehop: listening on {address}\nsidehop: Control + Option + Command + Escape brings the pointer back"
+            )
         }
-        (Style::Text, Event::Connected(peer)) => format!("kvm: connected to {peer}"),
-        (Style::Text, Event::Disconnected) => "kvm: disconnected".to_owned(),
+        (Style::Text, Event::Connected(peer)) => format!("sidehop: connected to {peer}"),
+        (Style::Text, Event::Disconnected) => "sidehop: disconnected".to_owned(),
         (Style::Text, Event::Focus { .. }) => return None,
-        (Style::Text, Event::Problem { text, .. }) => format!("kvm: {text}"),
+        (Style::Text, Event::Problem { text, .. }) => format!("sidehop: {text}"),
         (Style::Lines, Event::Listening(address)) => format!("listening\t{}", one_field(address)),
         (Style::Lines, Event::Connected(peer)) => format!("connected\t{}", one_field(peer)),
         (Style::Lines, Event::Disconnected) => "disconnected".to_owned(),

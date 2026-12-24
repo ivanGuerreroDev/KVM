@@ -1,4 +1,4 @@
-use kvm_core::protocol::{DecodeError, MAX_CHUNK, MAX_SCREEN, Message};
+use sidehop_core::protocol::{DecodeError, MAX_CHUNK, MAX_SCREEN, Message};
 
 fn samples() -> Vec<Message> {
     vec![

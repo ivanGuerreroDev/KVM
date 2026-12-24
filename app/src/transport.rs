@@ -2,7 +2,7 @@
 
 use crate::error::{Problem, Result};
 use crate::secret::Secret;
-use kvm_core::protocol::{MAX_CHUNK, Message};
+use sidehop_core::protocol::{MAX_CHUNK, Message};
 use snow::{Builder, HandshakeState, StatelessTransportState};
 use std::fmt;
 use std::io::{ErrorKind, Read, Write};
@@ -13,7 +13,7 @@ use zeroize::Zeroizing;
 
 const NOISE_PATTERN: &str = "Noise_NNpsk0_25519_ChaChaPoly_BLAKE2s";
 /// Binds the handshake to this protocol and its version.
-const PROLOGUE: &[u8] = b"ivanGuerreroDev/KVM 1";
+const PROLOGUE: &[u8] = b"ivanGuerreroDev/Sidehop 1";
 const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(5);
 /// Several times longer than the interval between pings.
 pub const IDLE_TIMEOUT: Duration = Duration::from_secs(5);
@@ -167,7 +167,7 @@ impl Receiver {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kvm_core::clipboard::split;
+    use sidehop_core::clipboard::split;
     use std::net::TcpListener;
     use std::thread;
 

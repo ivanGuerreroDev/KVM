@@ -9,7 +9,7 @@ TCP, puerto 24850 por defecto. El cliente inicia la conexión.
 [Noise](https://noiseprotocol.org/noise.html) con `Noise_NNpsk0_25519_ChaChaPoly_BLAKE2s`:
 
 - **Clave precompartida**: los 32 bytes del secreto, en la posición 0.
-- **Prólogo**: los bytes ASCII de `ivanGuerreroDev/KVM 1`.
+- **Prólogo**: los bytes ASCII de `ivanGuerreroDev/Sidehop 1`.
 - **Mensajes**: dos de 48 bytes, el primero del cliente, ambos con contenido vacío y sin prefijo de longitud.
 
 La negociación debe terminar en 5 segundos. Si los secretos difieren, falla en el primer mensaje.

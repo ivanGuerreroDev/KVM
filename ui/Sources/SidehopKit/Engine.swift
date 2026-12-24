@@ -1,6 +1,6 @@
 import Foundation
 
-/// Runs the `kvm` program that does the actual work.
+/// Runs the `sidehop` program that does the actual work.
 @MainActor
 public protocol Engine {
     /// Runs a short command and returns what it prints.

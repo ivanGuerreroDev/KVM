@@ -7,7 +7,7 @@ use core_graphics::event::{
     CGEvent, CGEventTap, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement, CGEventType, CallbackResult,
     EventField,
 };
-use kvm_core::engine::Captured;
+use sidehop_core::engine::Captured;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
@@ -35,7 +35,7 @@ pub fn run(on_event: impl Fn(Captured) -> bool + Send + 'static) -> Result<()> {
             }
         },
     )
-    .map_err(|()| "macOS refused to share the keyboard and the mouse; run `kvm doctor`")?;
+    .map_err(|()| "macOS refused to share the keyboard and the mouse; run `sidehop doctor`")?;
     let source = tap.mach_port().create_runloop_source(0).map_err(|()| "can't listen to the event tap")?;
     // SAFETY: Core Foundation defines both modes, and we link it.
     let (common, default) = unsafe { (kCFRunLoopCommonModes, kCFRunLoopDefaultMode) };

@@ -1,6 +1,6 @@
 [package]
-name = "kvm_core"
-description = "Pure, dependency-free logic of the KVM. Also checked by Rattle."
+name = "sidehop_core"
+description = "Pure, dependency-free logic of Sidehop. Also checked by Rattle."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

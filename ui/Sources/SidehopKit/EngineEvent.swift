@@ -36,11 +36,11 @@ public enum Problem: String, Sendable {
         switch (self, role) {
         case (.wrongSecret, .server): "Una Mac intentó conectarse con otro código. Cópialo de nuevo y pégalo en ella."
         case (.wrongSecret, .client): "El código ya no coincide. Empieza de nuevo y pega el código actual."
-        case (.unreachable, _): "Comprueba que la otra Mac comparte y está en la misma red, y permite KVM en Ajustes > Privacidad y seguridad > Red local."
-        case (.portInUse, _): "KVM ya se está ejecutando en esta Mac, quizás en una terminal."
+        case (.unreachable, _): "Comprueba que la otra Mac comparte y está en la misma red, y permite Sidehop en Ajustes > Privacidad y seguridad > Red local."
+        case (.portInUse, _): "Sidehop ya se está ejecutando en esta Mac, quizás en una terminal."
         case (.permission, _): "Falta un permiso de macOS."
-        case (.version, _): "Las dos Mac tienen versiones distintas de KVM. Actualiza ambas."
-        case (.stopped, _): "KVM se detuvo. Vuelve a intentarlo."
+        case (.version, _): "Las dos Mac tienen versiones distintas de Sidehop. Actualiza ambas."
+        case (.stopped, _): "Sidehop se detuvo. Vuelve a intentarlo."
         case (.other, _): nil
         }
     }

@@ -12,7 +12,7 @@ pub type Secret = Zeroizing<[u8; SECRET_LENGTH]>;
 
 pub fn default_path() -> Result<PathBuf> {
     let home = std::env::var_os("HOME").ok_or("HOME is not set")?;
-    Ok(PathBuf::from(home).join(".config/kvm/secret"))
+    Ok(PathBuf::from(home).join(".config/sidehop/secret"))
 }
 
 pub fn generate() -> Result<Secret> {
@@ -75,7 +75,7 @@ pub fn load_or_create(path: &Path) -> Result<Secret> {
 
 pub fn load(path: &Path) -> Result<Secret> {
     let metadata = fs::metadata(path)
-        .map_err(|error| format!("can't read {} ({error}); run `kvm init` or `kvm pair`", path.display()))?;
+        .map_err(|error| format!("can't read {} ({error}); run `sidehop init` or `sidehop pair`", path.display()))?;
     if metadata.permissions().mode() & 0o077 != 0 {
         return Err(format!("others can read {0}; run `chmod 600 {0}`", path.display()).into());
     }
@@ -87,7 +87,7 @@ mod tests {
     use super::*;
 
     fn temporary(name: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("kvm-{}-{name}", std::process::id())).join("secret")
+        std::env::temp_dir().join(format!("sidehop-{}-{name}", std::process::id())).join("secret")
     }
 
     #[test]

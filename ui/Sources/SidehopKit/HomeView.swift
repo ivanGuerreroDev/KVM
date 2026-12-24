@@ -105,8 +105,8 @@ struct HomeView: View {
         switch (model.status, role) {
         case (.off, .server): "Tu teclado y tu mouse solo funcionan en esta Mac."
         case (.off, .client): "La otra Mac no puede controlar esta."
-        case (.waiting, .server): "Copia el código y pégalo en KVM en la otra Mac."
-        case (.waiting, .client): "Abre KVM en la Mac que tiene el teclado."
+        case (.waiting, .server): "Copia el código y pégalo en Sidehop en la otra Mac."
+        case (.waiting, .client): "Abre Sidehop en la Mac que tiene el teclado."
         case (.connected(isRemote: true), .server): "Para volver, cruza el mismo borde o pulsa ⌃⌥⌘ Esc."
         case (.connected, .server): "Empuja el puntero contra el borde \(model.side.edge) para pasar a la otra."
         case (.connected, .client): "Esta Mac recibe el teclado, el mouse y el portapapeles."

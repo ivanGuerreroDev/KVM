@@ -1,6 +1,6 @@
 # Especificación
 
-Versión del documento: 0.2 · Versión del protocolo: 1
+Versión del documento: 0.3 · Versión del protocolo: 1
 
 ## Objetivo
 
@@ -17,7 +17,7 @@ Que una persona con dos Mac en la misma red las use como si fueran una sola: con
 
 ## Requisitos
 
-Estado: **Probado** significa que hay tests automáticos. **Escrito** significa que el código existe, pero solo se puede comprobar con dos Mac y aún no se ha hecho. **Pendiente** significa que no existe.
+Estado: **Probado** significa que hay tests automáticos. **Escrito** significa que el código existe, pero solo se puede comprobar con dos Mac y aún no se ha hecho. **Comprobado entre dos Mac** significa que alguien lo vio funcionar en dos equipos reales. **Pendiente** significa que no existe.
 
 ### Cambio de pantalla
 
@@ -71,10 +71,10 @@ Estado: **Probado** significa que hay tests automáticos. **Escrito** significa 
 | ID | Requisito | Estado |
 |---|---|---|
 | UI-1 | La configuración pide solo lo necesario: qué Mac es, el código y los permisos. | Probado en la lógica |
-| UI-2 | Al terminarla, KVM empieza a compartir sin otro paso. | Probado |
+| UI-2 | Al terminarla, Sidehop empieza a compartir sin otro paso. | Probado |
 | UI-3 | La pantalla principal dice en una frase qué pasa y qué hacer. | Probado con imágenes de cada estado |
 | UI-4 | El lado de la otra Mac se elige en un dibujo, y se aplica al instante. | Probado en la lógica |
-| UI-5 | Cerrar la ventana no detiene KVM, que sigue en la barra de menú. | Escrito |
+| UI-5 | Cerrar la ventana no detiene Sidehop, que sigue en la barra de menú. | Escrito |
 | UI-6 | Si la app termina, incluso por un fallo, el motor libera el teclado y termina. | Probado |
 | UI-7 | Con «Reducir movimiento» activado, los elementos no se desplazan. | Escrito |
 | UI-8 | El instalador sirve en Apple Silicon e Intel. | Probado en Apple Silicon |
@@ -95,7 +95,7 @@ Estado: **Probado** significa que hay tests automáticos. **Escrito** significa 
 - **Distribución del teclado**: viajan códigos de tecla y no letras, así que cada Mac aplica su propia distribución.
 - **Un cliente a la vez.**
 
-## Criterio de aceptación de la 0.2
+## Criterio de aceptación de la primera versión estable
 
 1. `cargo test --workspace`, `cargo clippy` y `scripts/test-ui.sh` pasan sin avisos.
 2. Entre dos Mac reales se completa la [prueba manual](../CONTRIBUTING.md#prueba-manual-con-dos-mac).

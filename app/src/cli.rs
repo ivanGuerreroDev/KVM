@@ -1,7 +1,7 @@
 //! The command line.
 
 use crate::error::Result;
-use kvm_core::switcher::Side;
+use sidehop_core::switcher::Side;
 use std::net::SocketAddr;
 
 pub const DEFAULT_PORT: u16 = 24_850;
@@ -10,13 +10,13 @@ pub const USAGE: &str = "\
 Share one keyboard, mouse and clipboard between two Macs.
 
 Usage:
-  kvm init                                Create the secret and show it, on the first Mac
-  kvm pair                                Read that secret from standard input, on the other Mac
-  kvm serve [--side SIDE] [--listen ADDR] Share this Mac's keyboard and mouse
-  kvm connect HOST[:PORT]                 Let a server control this Mac
-  kvm doctor                              Check this Mac's permissions and secret
-  kvm invite                              Show the secret again, or create it
-  kvm unpair                              Forget the secret
+  sidehop init                                Create the secret and show it, on the first Mac
+  sidehop pair                                Read that secret from standard input, on the other Mac
+  sidehop serve [--side SIDE] [--listen ADDR] Share this Mac's keyboard and mouse
+  sidehop connect HOST[:PORT]                 Let a server control this Mac
+  sidehop doctor                              Check this Mac's permissions and secret
+  sidehop invite                              Show the secret again, or create it
+  sidehop unpair                              Forget the secret
 
 SIDE is where the other Mac is: left, right (the default), top or bottom.
 ADDR is 0.0.0.0:24850 by default.
@@ -49,7 +49,7 @@ pub fn parse(arguments: &[String]) -> Result<Command> {
         ["doctor"] => Ok(Command::Doctor { is_child }),
         ["connect", server] => Ok(Command::Connect { server: with_port(server), is_child }),
         ["serve", options @ ..] => parse_serve(options, is_child),
-        _ => Err("unknown command or arguments; see `kvm help`".into()),
+        _ => Err("unknown command or arguments; see `sidehop help`".into()),
     }
 }
 
@@ -62,7 +62,7 @@ fn parse_serve(options: &[&str], is_child: bool) -> Result<Command> {
             ["--listen", value] => {
                 listen = value.parse().map_err(|_| "--listen needs an address like 0.0.0.0:24850")?
             }
-            _ => return Err("unknown option; see `kvm help`".into()),
+            _ => return Err("unknown option; see `sidehop help`".into()),
         }
     }
     Ok(Command::Serve { listen, side, is_child })

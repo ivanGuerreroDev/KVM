@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "KVMApp",
+    name: "SidehopApp",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "KVMKit"),
-        .executableTarget(name: "KVMApp", dependencies: ["KVMKit"]),
+        .target(name: "SidehopKit"),
+        .executableTarget(name: "SidehopApp", dependencies: ["SidehopKit"]),
         // Draws each screen to an image, to review the design without running the app.
-        .executableTarget(name: "Snapshots", dependencies: ["KVMKit"]),
-        .testTarget(name: "KVMKitTests", dependencies: ["KVMKit"]),
+        .executableTarget(name: "Snapshots", dependencies: ["SidehopKit"]),
+        .testTarget(name: "SidehopKitTests", dependencies: ["SidehopKit"]),
     ]
 )

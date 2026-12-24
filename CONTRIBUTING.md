@@ -32,7 +32,17 @@ Los tests no necesitan permisos de macOS, y no tocan tu teclado, tu mouse ni tu 
 - **Nunca registres** teclas, texto copiado ni el secreto.
 - **Commits**: `tipo: descripción`, con `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf` o `ci`.
 
-El código y sus comentarios están en inglés, y la documentación en español.
+El código y sus comentarios están en inglés, y la documentación técnica en español. Los issues y pull requests pueden estar en cualquiera de los dos.
+
+## La página web
+
+Está en `site/`, en HTML sin herramientas de compilación, y se publica sola al llegar a `main`. Cada cambio va en las dos versiones: la inglesa en la raíz y la española en `site/es/`. Lo mismo vale para `README.md` y `README.es.md`. Para verla:
+
+```sh
+python3 -m http.server --directory site
+```
+
+`site/logo.svg` es también el icono de la app.
 
 ## Prueba manual con dos Mac
 
@@ -46,5 +56,5 @@ Lo que los tests no pueden cubrir. Ten a mano `Control + Option + Command + Esca
 6. Copia un texto con emojis en cada sentido. Copia una contraseña desde un gestor: no debe pasar.
 7. Con el puntero en el cliente, apaga su Wi-Fi. El servidor debe recuperar el cursor en unos 5 segundos.
 8. Conecta y desconecta un monitor en cada Mac. El borde debe seguir funcionando tras unos segundos.
-9. Con el puntero en el cliente, cierra `kvm connect` con `Control + C` escrito desde el servidor. `Control` no debe quedar pegada.
+9. Con el puntero en el cliente, cierra `sidehop connect` con `Control + C` escrito desde el servidor. `Control` no debe quedar pegada.
 10. Repite el paso 7 con `kill -9` al cliente, y después al servidor.

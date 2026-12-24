@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import KVMKit
+@testable import SidehopKit
 
 private let secret = String(repeating: "0f", count: 32)
 
@@ -23,8 +23,8 @@ private let secret = String(repeating: "0f", count: 32)
     }
 
     @Test(arguments: [
-        "", "hola", "kvm:mac.local", "kvm:mac.local:123", "kvm:-x:\(secret)", "kvm:a b:\(secret)",
-        "kvm::\(secret)", "otro:mac.local:\(secret)", "kvm:mac.local:\(secret):x",
+        "", "hola", "sidehop:mac.local", "sidehop:mac.local:123", "sidehop:-x:\(secret)", "sidehop:a b:\(secret)",
+        "sidehop::\(secret)", "otro:mac.local:\(secret)", "sidehop:mac.local:\(secret):x",
     ])
     func badCodesAreRefused(code: String) {
         #expect(Invite(code: code) == nil)
@@ -81,7 +81,7 @@ private final class FakeEngine: Engine {
     private let model: AppModel
 
     init() {
-        let name = "kvm-tests-\(UUID().uuidString)"
+        let name = "sidehop-tests-\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         model = AppModel(engine: engine, defaults: defaults)

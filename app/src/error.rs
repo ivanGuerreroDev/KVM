@@ -31,12 +31,12 @@ impl fmt::Display for Problem {
         formatter.write_str(match self {
             Problem::WrongSecret => "the other Mac doesn't have the same secret",
             Problem::Unreachable => "can't reach the other Mac; is it on, sharing and on this network?",
-            Problem::PortInUse => "another program uses this port; is KVM already running?",
+            Problem::PortInUse => "another program uses this port; is Sidehop already running?",
             Problem::Permission => {
                 "allow this in System Settings > Privacy & Security, under Accessibility and Input Monitoring, \
                  and run it again"
             }
-            Problem::Version => "the other Mac has a different version of KVM",
+            Problem::Version => "the other Mac has a different version of Sidehop",
         })
     }
 }

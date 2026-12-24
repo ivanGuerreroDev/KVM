@@ -5,11 +5,11 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>es</string>
 	<key>CFBundleExecutable</key>
-	<string>KVM</string>
+	<string>Sidehop</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.ivanguerrerodev.kvm</string>
+	<string>io.github.ivanguerrerodev.sidehop</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleLocalizations</key>
@@ -17,7 +17,7 @@
 		<string>es</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>KVM</string>
+	<string>Sidehop</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -33,6 +33,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Ivan Guerrero. Licencia MIT.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>KVM se conecta con tu otra Mac por la red local para compartir el teclado, el mouse y el portapapeles.</string>
+	<string>Sidehop se conecta con tu otra Mac por la red local para compartir el teclado, el mouse y el portapapeles.</string>
 </dict>
 </plist>

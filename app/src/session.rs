@@ -3,9 +3,9 @@
 use crate::error::{Error, Problem, Result};
 use crate::events::{self, Event};
 use crate::transport::{Channel, Receiver, Sender};
-use kvm_core::clipboard::{Assembler, split};
-use kvm_core::protocol::{Message, PROTOCOL_VERSION};
-use kvm_core::switcher::Size;
+use sidehop_core::clipboard::{Assembler, split};
+use sidehop_core::protocol::{Message, PROTOCOL_VERSION};
+use sidehop_core::switcher::Size;
 use std::net::{Shutdown, TcpStream};
 use std::sync::mpsc::{Receiver as Queue, RecvTimeoutError, SyncSender, sync_channel};
 use std::thread;

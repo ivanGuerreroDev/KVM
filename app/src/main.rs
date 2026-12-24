@@ -1,5 +1,5 @@
 #[cfg(not(target_os = "macos"))]
-compile_error!("The app only supports macOS for now. The `kvm_core` crate builds anywhere.");
+compile_error!("The app only supports macOS for now. The `sidehop_core` crate builds anywhere.");
 
 mod cli;
 mod client;
@@ -27,7 +27,7 @@ fn main() -> ExitCode {
     match cli::parse(&arguments).and_then(run) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("kvm: {error}");
+            eprintln!("sidehop: {error}");
             ExitCode::FAILURE
         }
     }
@@ -40,7 +40,7 @@ fn run(command: Command) -> Result<()> {
         Command::Init => {
             let secret = secret::generate()?;
             secret::save(&path, &secret)?;
-            println!("Saved to {}. Run `kvm pair` on the other Mac and paste this there:\n", path.display());
+            println!("Saved to {}. Run `sidehop pair` on the other Mac and paste this there:\n", path.display());
             println!("{}\n", *secret::to_hex(&secret));
             println!("Whoever has this secret can control the paired Macs. Don't share it.");
         }
@@ -102,7 +102,7 @@ fn prepare(path: &Path, is_allowed: bool, is_child: bool) -> Result<Secret> {
 /// Doesn't show what is pasted in a terminal, where it would stay in the scrollback.
 fn read_secret() -> Result<Zeroizing<String>> {
     if std::io::stdin().is_terminal() {
-        let prompt = "Paste the secret from `kvm init` and press Return (it won't be shown): ";
+        let prompt = "Paste the secret from `sidehop init` and press Return (it won't be shown): ";
         return Ok(Zeroizing::new(rpassword::prompt_password(prompt)?));
     }
     let mut line = Zeroizing::new(String::new());

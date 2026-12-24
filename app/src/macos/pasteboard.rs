@@ -56,7 +56,7 @@ impl Clipboard for Pasteboard {
             pasteboard.clearContents();
             // SAFETY: As above.
             if !pasteboard.setString_forType(&NSString::from_str(text), unsafe { NSPasteboardTypeString }) {
-                eprintln!("kvm: can't write to the clipboard");
+                eprintln!("sidehop: can't write to the clipboard");
             }
             // Our own change isn't news, so it never goes back to the other Mac.
             *seen = pasteboard.changeCount();

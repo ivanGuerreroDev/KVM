@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Sidehop">
+  <defs>
+    <linearGradient id="near" x2="0" y2="1"><stop stop-color="#3f8cff"/><stop offset="1" stop-color="#0c42dc"/></linearGradient>
+    <linearGradient id="far" x2="0" y2="1"><stop stop-color="#f3f7ff"/><stop offset="1" stop-color="#c3d6ff"/></linearGradient>
+  </defs>
+  <path d="M512 100H286A186 186 0 0 0 100 286V738A186 186 0 0 0 286 924H512Z" fill="url(#near)"/>
+  <path d="M512 100H738A186 186 0 0 1 924 286V738A186 186 0 0 1 738 924H512Z" fill="url(#far)"/>
+  <path d="M268 700C268 230 560 210 616 452" fill="none" stroke="#ffc400" stroke-width="70" stroke-linecap="round"/>
+  <path d="M0 0V200L46 158 76 226 112 210 82 144H144Z" transform="translate(606 448) scale(1.4)" fill="#0a2a8f" stroke="#0a2a8f" stroke-width="18" stroke-linejoin="round"/>
+</svg>

@@ -1,4 +1,4 @@
-use kvm_core::switcher::{Motion, Rect, Side, Size, Switcher};
+use sidehop_core::switcher::{Motion, Rect, Side, Size, Switcher};
 
 const LOCAL: Rect = Rect { left: 0, top: 0, right: 1000, bottom: 500 };
 const REMOTE: Size = Size { width: 2000, height: 1000 };

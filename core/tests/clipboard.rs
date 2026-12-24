@@ -1,5 +1,5 @@
-use kvm_core::clipboard::{Assembler, ClipboardError, MAX_CLIPBOARD, split};
-use kvm_core::protocol::{MAX_CHUNK, Message};
+use sidehop_core::clipboard::{Assembler, ClipboardError, MAX_CLIPBOARD, split};
+use sidehop_core::protocol::{MAX_CHUNK, Message};
 
 fn assemble(messages: Vec<Message>) -> Result<Option<Vec<u8>>, ClipboardError> {
     let mut assembler = Assembler::default();

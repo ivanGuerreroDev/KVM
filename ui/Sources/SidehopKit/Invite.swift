@@ -6,7 +6,7 @@ public struct Invite: Equatable, Sendable {
     public let host: String
     public let secret: String
 
-    private static let prefix = "kvm"
+    private static let prefix = "sidehop"
     private static let secretLength = 64
 
     public init?(host: String, secret: String) {

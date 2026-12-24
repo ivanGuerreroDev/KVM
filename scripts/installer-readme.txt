@@ -1,6 +1,6 @@
-INSTALAR KVM
+INSTALAR Sidehop
 
-1. Arrastra KVM a la carpeta Aplicaciones.
+1. Arrastra Sidehop a la carpeta Aplicaciones.
 2. Ábrelo desde Aplicaciones.
 3. Haz lo mismo en la otra Mac.
 
@@ -11,11 +11,11 @@ autorizarla a mano:
 
 1. En el aviso, pulsa «Listo» (y no «Mover a la papelera»).
 2. Abre Ajustes del Sistema > Privacidad y seguridad.
-3. Baja hasta Seguridad y pulsa «Abrir igualmente» junto a KVM.
+3. Baja hasta Seguridad y pulsa «Abrir igualmente» junto a Sidehop.
 
-SI ACTUALIZASTE KVM Y VUELVE A PEDIR LOS PERMISOS
+SI ACTUALIZASTE Sidehop Y VUELVE A PEDIR LOS PERMISOS
 
-En Privacidad y seguridad, quita KVM de Accesibilidad y de Monitoreo de entrada
+En Privacidad y seguridad, quita Sidehop de Accesibilidad y de Monitoreo de entrada
 con el botón «−», y permítelo otra vez desde la app.
 
-Instala KVM solo si lo descargaste KVM de https://github.com/ivanGuerreroDev/KVM
+Instala Sidehop solo si lo descargaste de https://github.com/ivanGuerreroDev/Sidehop

@@ -1,6 +1,6 @@
-use kvm_core::engine::{Captured, Cursor, Engine, Step};
-use kvm_core::protocol::Message;
-use kvm_core::switcher::{Rect, Side, Size, Switcher};
+use sidehop_core::engine::{Captured, Cursor, Engine, Step};
+use sidehop_core::protocol::Message;
+use sidehop_core::switcher::{Rect, Side, Size, Switcher};
 
 const EDGE: Captured = Captured::Motion { at: (999, 250), delta: (4, 0) };
 

@@ -1,5 +1,5 @@
 [package]
-name = "kvm"
+name = "sidehop"
 description = "Share one keyboard, mouse and clipboard between Macs."
 version.workspace = true
 edition.workspace = true
@@ -7,7 +7,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kvm_core = { path = "../core" }
+sidehop_core = { path = "../core" }
 core-foundation = "0.10"
 core-graphics = { version = "0.25", features = ["highsierra"] }
 getrandom = "0.4"

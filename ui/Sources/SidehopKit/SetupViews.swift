@@ -38,7 +38,7 @@ struct WelcomeView: View {
         StepLayout(
             symbol: "keyboard",
             title: "Un teclado para tus dos Mac",
-            text: "Instala KVM en ambas. ¿Qué es esta Mac?"
+            text: "Instala Sidehop en ambas. ¿Qué es esta Mac?"
         ) {
             VStack(spacing: 10) {
                 ChoiceButton(
@@ -98,7 +98,7 @@ struct PairingView: View {
         StepLayout(
             symbol: "link",
             title: "Conecta con la otra Mac",
-            text: "En la Mac que tiene el teclado, abre KVM y pulsa «Copiar código». Luego pégalo aquí."
+            text: "En la Mac que tiene el teclado, abre Sidehop y pulsa «Copiar código». Luego pégalo aquí."
         ) {
             VStack(spacing: 12) {
                 Button {
@@ -124,7 +124,7 @@ struct PairingView: View {
 
     private func paste() {
         guard let invite = Invite(code: NSPasteboard.general.string(forType: .string) ?? "") else {
-            error = "Lo que copiaste no es un código de KVM. Cópialo otra vez en la Mac del teclado."
+            error = "Lo que copiaste no es un código de Sidehop. Cópialo otra vez en la Mac del teclado."
             return
         }
         isWorking = true
@@ -146,7 +146,7 @@ struct PermissionsView: View {
         StepLayout(
             symbol: "lock.shield",
             title: role == .server ? "Dos permisos y listo" : "Un permiso y listo",
-            text: "macOS los pide para que ninguna app use tu teclado sin que lo sepas. Activa KVM en la lista que se abre."
+            text: "macOS los pide para que ninguna app use tu teclado sin que lo sepas. Activa Sidehop en la lista que se abre."
         ) {
             VStack(spacing: 10) {
                 PermissionRow(
@@ -160,7 +160,7 @@ struct PermissionsView: View {
                         isAllowed: permissions?.canListen == true
                     ) { onAllow(.inputMonitoring) }
                 }
-                Text("Esta pantalla avanza sola. Si KVM ya aparece activado y no avanza, quítalo de la lista con «−» y permítelo otra vez.")
+                Text("Esta pantalla avanza sola. Si Sidehop ya aparece activado y no avanza, quítalo de la lista con «−» y permítelo otra vez.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

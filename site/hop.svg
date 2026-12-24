@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A pointer copies text on one Mac, hops to the Mac beside it and pastes it there">
+  <style>
+    text { font: 600 17px ui-monospace, "SF Mono", Menlo, monospace; fill: #0a2a8f }
+    .cap { font: 700 20px -apple-system, "SF Pro Text", system-ui, sans-serif; fill: #0a2a8f }
+    #a, #b, #mark, #copy, #paste, #pasted, #arc { animation: 9s cubic-bezier(.45, 0, .3, 1) infinite both }
+    #a { animation-name: a } #b { animation-name: b } #mark { animation-name: mark } #copy { animation-name: copy }
+    #paste { animation-name: paste } #pasted { animation-name: pasted } #arc { animation-name: arc; stroke-dasharray: 1; stroke-dashoffset: 1 }
+    @keyframes a {
+      0% { transform: translate(330px, 270px) } 12%, 21% { transform: translate(356px, 166px); opacity: 1 }
+      33% { transform: translate(556px, 150px); opacity: 1 } 33.1%, 83.9% { transform: translate(556px, 180px); opacity: 0 }
+      84% { transform: translate(556px, 180px); opacity: 1 } 100% { transform: translate(330px, 270px); opacity: 1 }
+    }
+    @keyframes b {
+      0%, 37.9% { transform: translate(642px, 150px); opacity: 0 } 38% { transform: translate(642px, 150px); opacity: 1 }
+      50%, 72% { transform: translate(850px, 206px); opacity: 1 } 83.9% { transform: translate(642px, 180px); opacity: 1 }
+      84%, 100% { transform: translate(642px, 180px); opacity: 0 }
+    }
+    @keyframes mark { 0%, 12% { transform: scaleX(0) } 17%, 90% { transform: scaleX(1) } 96%, 100% { transform: scaleX(0) } }
+    @keyframes copy { 0%, 16% { opacity: 0 } 18%, 25% { opacity: 1 } 29%, 100% { opacity: 0 } }
+    @keyframes paste { 0%, 50% { opacity: 0 } 52%, 60% { opacity: 1 } 64%, 100% { opacity: 0 } }
+    @keyframes pasted { 0%, 53% { opacity: 0 } 54%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes arc { 0%, 31% { stroke-dashoffset: 1; opacity: 1 } 39% { stroke-dashoffset: 0; opacity: 1 } 48%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      #a, #b, #mark, #copy, #paste, #pasted, #arc { animation: none }
+      #a, #copy, #paste { opacity: 0 } #b { transform: translate(850px, 206px) } #arc { stroke-dashoffset: 0 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#aebfec"/><stop offset="1" stop-color="#e6edff"/></linearGradient>
+    <linearGradient id="near" x2="1" y2="1"><stop stop-color="#4f9bff"/><stop offset="1" stop-color="#2039c9"/></linearGradient>
+    <linearGradient id="far" x2="1" y2="1"><stop stop-color="#f6f9ff"/><stop offset="1" stop-color="#a9c4ff"/></linearGradient>
+    <clipPath id="left"><rect x="50" y="34" width="500" height="306" rx="12"/></clipPath>
+    <clipPath id="right"><rect x="650" y="34" width="500" height="306" rx="12"/></clipPath>
+  </defs>
+  <path d="M0 0H1200V560H0Z" fill="#1550e6"/>
+  <path d="M-2000 560V452H0Q600 418 1200 452H3200V560Z" fill="#0b2fb0"/>
+  <ellipse cx="300" cy="438" rx="150" ry="10" fill="#071f7c" fill-opacity=".6"/><ellipse cx="900" cy="438" rx="150" ry="10" fill="#071f7c" fill-opacity=".6"/>
+  <g>
+    <path d="M248 350h104l10 66h-124z" fill="url(#metal)"/><path d="M248 350h104l3 18h-110z" fill="#0a1c55" fill-opacity=".35"/>
+    <rect x="208" y="412" width="184" height="10" rx="5" fill="#eef3ff"/>
+    <rect x="40" y="24" width="520" height="326" rx="22" fill="#081439"/>
+    <g clip-path="url(#left)"><rect x="40" y="24" width="520" height="326" fill="url(#near)"/>
+      <path d="M50 340V250Q180 170 320 250T550 210V340Z" fill="#1a2fae" fill-opacity=".55"/><path d="M50 340V300Q220 230 380 300T550 280V340Z" fill="#101f86" fill-opacity=".6"/>
+      <rect x="100" y="92" width="380" height="150" rx="12" fill="#05164f" fill-opacity=".22"/><rect x="100" y="84" width="380" height="150" rx="12" fill="#fff"/><g fill="#c8d4f2"><circle cx="118" cy="101" r="5"/><circle cx="134" cy="101" r="5"/><circle cx="150" cy="101" r="5"/></g>
+      <rect id="mark" x="120" y="143" width="294" height="28" rx="4" fill="#ffd95c" style="transform-origin: 120px 0"/>
+      <text x="126" y="163">sidehop: one desk, two Macs</text><path d="M126 190h230M126 208h150" stroke="#d7e0f7" stroke-width="8" stroke-linecap="round"/>
+      <g id="copy"><rect x="250" y="262" width="100" height="44" rx="12" fill="#ffc400"/><text class="cap" x="300" y="291" text-anchor="middle">⌘ C</text></g>
+      <g id="a"><path d="M0 0V200L46 158 76 226 112 210 82 144H144Z" transform="scale(.2)" fill="#0a2a8f" stroke="#fff" stroke-width="26" stroke-linejoin="round" paint-order="stroke"/></g>
+    </g>
+  </g>
+  <g>
+    <path d="M848 350h104l10 66h-124z" fill="url(#metal)"/><path d="M848 350h104l3 18h-110z" fill="#0a1c55" fill-opacity=".35"/>
+    <rect x="808" y="412" width="184" height="10" rx="5" fill="#eef3ff"/>
+    <rect x="640" y="24" width="520" height="326" rx="22" fill="#081439"/>
+    <g clip-path="url(#right)"><rect x="640" y="24" width="520" height="326" fill="url(#far)"/>
+      <path d="M650 340V230Q790 160 930 240T1150 200V340Z" fill="#7ea6ff" fill-opacity=".5"/><path d="M650 340V292Q820 220 980 296T1150 270V340Z" fill="#5a86f5" fill-opacity=".55"/>
+      <rect x="720" y="112" width="380" height="150" rx="12" fill="#05164f" fill-opacity=".22"/><rect x="720" y="104" width="380" height="150" rx="12" fill="#fff"/><g fill="#c8d4f2"><circle cx="738" cy="121" r="5"/><circle cx="754" cy="121" r="5"/><circle cx="770" cy="121" r="5"/></g>
+      <rect x="740" y="160" width="340" height="36" rx="8" fill="#eef3ff"/><text id="pasted" x="750" y="184">sidehop: one desk, two Macs</text>
+      <path d="M746 220h210" stroke="#d7e0f7" stroke-width="8" stroke-linecap="round"/>
+      <g id="paste"><rect x="860" y="272" width="100" height="44" rx="12" fill="#ffc400"/><text class="cap" x="910" y="301" text-anchor="middle">⌘ V</text></g>
+      <g id="b"><path d="M0 0V200L46 158 76 226 112 210 82 144H144Z" transform="scale(.2)" fill="#0a2a8f" stroke="#fff" stroke-width="26" stroke-linejoin="round" paint-order="stroke"/></g>
+    </g>
+  </g>
+  <path id="arc" d="M552 146C572 60 628 60 648 146" pathLength="1" fill="none" stroke="#ffc400" stroke-width="12" stroke-linecap="round"/>
+  <rect x="142" y="472" width="316" height="74" rx="13" fill="#071f7c" fill-opacity=".6"/><rect x="142" y="466" width="316" height="74" rx="13" fill="#eef3ff"/>
+  <path d="M158 478h15v10h-15zM179 478h15v10h-15zM199 478h15v10h-15zM220 478h15v10h-15zM240 478h15v10h-15zM261 478h15v10h-15zM282 478h15v10h-15zM302 478h15v10h-15zM323 478h15v10h-15zM343 478h15v10h-15zM364 478h15v10h-15zM385 478h15v10h-15zM405 478h15v10h-15zM165 493h15v10h-15zM186 493h15v10h-15zM206 493h15v10h-15zM227 493h15v10h-15zM247 493h15v10h-15zM268 493h15v10h-15zM289 493h15v10h-15zM309 493h15v10h-15zM330 493h15v10h-15zM350 493h15v10h-15zM371 493h15v10h-15zM392 493h15v10h-15zM172 508h15v10h-15zM193 508h15v10h-15zM213 508h15v10h-15zM234 508h15v10h-15zM254 508h15v10h-15zM275 508h15v10h-15zM296 508h15v10h-15zM316 508h15v10h-15zM337 508h15v10h-15zM357 508h15v10h-15zM378 508h15v10h-15zM240 523h120v10h-120z" fill="#b9caf3"/>
+  <ellipse cx="506" cy="510" rx="21" ry="33" fill="#071f7c" fill-opacity=".6"/><ellipse cx="506" cy="504" rx="21" ry="33" fill="#eef3ff"/><path d="M506 480v14" stroke="#b9caf3" stroke-width="4" stroke-linecap="round"/>
+</svg>

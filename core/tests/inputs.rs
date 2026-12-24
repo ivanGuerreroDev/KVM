@@ -1,4 +1,4 @@
-use kvm_core::inputs::{HeldInputs, Input, InputRouter, Target};
+use sidehop_core::inputs::{HeldInputs, Input, InputRouter, Target};
 
 const KEY_A: Input = Input::Key(0);
 const LEFT_BUTTON: Input = Input::Button(0);
